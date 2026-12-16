@@ -1,0 +1,540 @@
+{
+ "version": 1,
+ "updated": "2026-12-16",
+ "note": "Plan QC comment library. Each entry is a review comment learned from a real project. 'detect' tells the automatic checker how to find it: regex = flag every match; absent = flag when the pattern is missing (optionally only when 'when' matches); builtin = coded check; manual = shown on the checklist only.",
+ "comments": [
+  {
+   "id": "K001",
+   "cat": "General",
+   "title": "Site area must be identical on every sheet",
+   "comment": "Site/tract area differs between sheets and the cut/fill table. Use the surveyed area everywhere, in SF and AC with the same rounding.",
+   "chk": "G05",
+   "sev": "major",
+   "detect": {
+    "kind": "builtin",
+    "fn": "areas"
+   },
+   "src": "FERN Park 2611075 (Seminole Co. FL) — 12,796 / 12,789 / 12,799 SF"
+  },
+  {
+   "id": "K002",
+   "cat": "General",
+   "title": "Flood zone needs FIRM panel and effective date",
+   "comment": "Flood zone is stated without the FIRM panel number and effective date. Add both (from the FIRMette / FEMA MSC).",
+   "chk": "G08",
+   "sev": "major",
+   "detect": {
+    "kind": "builtin",
+    "fn": "flood"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K003",
+   "cat": "General",
+   "title": "One address form on every sheet",
+   "comment": "The project address is written differently on different sheets (city, suite/unit). Confirm the official address with the county addressing office and use one form everywhere.",
+   "chk": "G01",
+   "sev": "major",
+   "detect": {
+    "kind": "builtin",
+    "fn": "cityzip"
+   },
+   "src": "FERN Park 2611075 — Fern Park vs Longwood, Suite 100 vs 1001/1009"
+  },
+  {
+   "id": "K004",
+   "cat": "General",
+   "title": "Legal description copied exactly from the survey",
+   "comment": "Legal description on the cover is garbled (numbers and commas shifted). Copy it exactly from the signed survey.",
+   "chk": "G01",
+   "sev": "minor",
+   "detect": {
+    "kind": "regex",
+    "re": "#\\d+\\s*ALSO|\\d\\s*,#\\d|FT\\s*\\.(SOUTH|NORTH|EAST|WEST)",
+    "flags": "gi",
+    "max": 1
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K005",
+   "cat": "General",
+   "title": "Engineer contact info consistent",
+   "comment": "Engineer firm name / phone on the cover differ from the title block. Make them identical.",
+   "chk": "G04",
+   "sev": "minor",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K006",
+   "cat": "General",
+   "title": "Sheet titles spelled correctly",
+   "comment": "Typo in sheet title or index (e.g. 'DRAINGE'). Correct on the index and every title block.",
+   "chk": "G02",
+   "sev": "minor",
+   "detect": {
+    "kind": "regex",
+    "re": "\\bDRAINGE\\b|\\bGRADDING\\b|\\bEROSSION\\b|\\bUTILTY\\b|\\bSANITRY\\b|\\bDETIAL",
+    "flags": "gi"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K007",
+   "cat": "General",
+   "title": "Revision block filled for each issue",
+   "comment": "The revision block is empty although the set is re-issued. Record the issue / revision with date and description.",
+   "chk": "G14",
+   "sev": "minor",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K008",
+   "cat": "General",
+   "title": "Set includes every sheet the scope needs",
+   "comment": "The set is missing sheets the design depends on: utility plan (water/sewer/lift station), site details (pavement section, curb, sidewalk, ADA ramp, striping and signage) and landscape plan. Add them to the set and the index.",
+   "chk": "G02",
+   "sev": "major",
+   "detect": {
+    "kind": "builtin",
+    "fn": "sheets"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K009",
+   "cat": "Survey",
+   "title": "Reduced survey marked as not to scale",
+   "comment": "The survey is inserted at reduced size, so its graphic scale is no longer true. Note it as reduced / NTS or plot at true scale.",
+   "chk": "G13",
+   "sev": "minor",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K010",
+   "cat": "Survey",
+   "title": "Building use consistent with survey",
+   "comment": "Survey labels the existing building as a residence while the site plan calls it an office. Confirm the use — a change of use triggers parking, ADA and code review.",
+   "chk": "G06",
+   "sev": "minor",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K011",
+   "cat": "Survey",
+   "title": "Trees on or near the line shown removed or protected",
+   "comment": "Trees on the survey (on or near the property line) are not shown as removed or protected on the site plan. Add tree removal / protection per the county tree ordinance.",
+   "chk": "X04",
+   "sev": "minor",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075 — 12\" palm on south line"
+  },
+  {
+   "id": "K012",
+   "cat": "Erosion control",
+   "title": "Silt fence length must be realistic",
+   "comment": "Silt fence quantity is far larger than the limits-of-disturbance perimeter. Recompute the length.",
+   "chk": "E02",
+   "sev": "major",
+   "detect": {
+    "kind": "builtin",
+    "fn": "siltfence"
+   },
+   "src": "FERN Park 2611075 — ±12,304 LF on a 0.29 ac site"
+  },
+  {
+   "id": "K013",
+   "cat": "Erosion control",
+   "title": "Construction entrance on-site and full size",
+   "comment": "Construction entrance runs into the state/county right-of-way and is shorter than its detail minimum. Keep it on-site (or cover it under the ROW permit) and dimension it (typ. 50' × 12' min).",
+   "chk": "E03",
+   "sev": "major",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K014",
+   "cat": "Erosion control",
+   "title": "Every key-noted BMP has a detail",
+   "comment": "Key notes call out BMPs (concrete washout, gravel bag berm…) that have no detail on the detail sheet. Add the details.",
+   "chk": "E07",
+   "sev": "major",
+   "detect": {
+    "kind": "builtin",
+    "fn": "bmpdetails"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K015",
+   "cat": "Erosion control",
+   "title": "Inlet protection shown on the plan",
+   "comment": "Notes require inlet protection, but none is shown on the erosion control plan. Add it at every existing inlet / structure receiving site runoff.",
+   "chk": "E02",
+   "sev": "major",
+   "detect": {
+    "kind": "builtin",
+    "fn": "inletprot"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K016",
+   "cat": "Erosion control",
+   "title": "Disturbed area, sequence and maintenance notes",
+   "comment": "Erosion control plan does not state the disturbed area, construction sequence or inspection/maintenance notes. Add them (disturbed area decides NPDES CGP coverage).",
+   "chk": "E05",
+   "sev": "major",
+   "detect": {
+    "kind": "absent",
+    "re": "SEQUENCE|PHASE\\s+\\d|CONSTRUCTION\\s+SCHEDULE",
+    "when": "EROSION\\s+CONTROL\\s+PLAN"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K017",
+   "cat": "Details",
+   "title": "Details must be official agency standards",
+   "comment": "Detail is a scanned page from a generic manual, not the official city/county/state DOT standard. Replace with the agency's standard detail PDF.",
+   "chk": "N01",
+   "sev": "major",
+   "detect": {
+    "kind": "regex",
+    "re": "Page\\s+\\d+\\s+of\\s+\\d+|Chapter\\s+\\d+:\\s|Source:\\s*Erosion\\s+Draw",
+    "flags": "gi"
+   },
+   "src": "FERN Park 2611075 — 'Chapter 3… Page 44 of 202'"
+  },
+  {
+   "id": "K018",
+   "cat": "Site plan",
+   "title": "Site data table on the site plan",
+   "comment": "No site data table: lot area, building area, impervious (existing / proposed), open space %, parking required vs provided, setbacks required vs provided.",
+   "chk": "S03",
+   "sev": "major",
+   "detect": {
+    "kind": "absent",
+    "re": "PARKING\\s+(REQUIRED|PROVIDED)|SPACES\\s+(REQUIRED|PROVIDED)|REQUIRED\\s+PARKING",
+    "when": "SITE\\s+PLAN"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K019",
+   "cat": "Site plan",
+   "title": "Detail callouts reference real sheets",
+   "comment": "Detail callout points to a sheet that is not in the set or is written wrong (e.g. 'SHEET NUM 4.1'). Reference the exact sheet number.",
+   "chk": "N02",
+   "sev": "minor",
+   "detect": {
+    "kind": "builtin",
+    "fn": "sheetrefs"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K020",
+   "cat": "Site plan",
+   "title": "SCMs out of buffers and off the ROW line",
+   "comment": "Bioretention / pond and its side slopes sit inside the required landscape buffer and reach the property / right-of-way line. Keep them out of the buffer and dimension the setback.",
+   "chk": "S02",
+   "sev": "major",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075 — BR-1 / BR-2"
+  },
+  {
+   "id": "K021",
+   "cat": "Site plan",
+   "title": "Stop bar and driveway per DOT standards",
+   "comment": "Stop bar/sign is placed in the right-of-way. Place it on the private side behind the sidewalk and reference the DOT standard plans for the driveway, sidewalk crossing and curb ramps.",
+   "chk": "W04",
+   "sev": "minor",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K022",
+   "cat": "Utilities",
+   "title": "Utility service shown when utilities exist",
+   "comment": "The plan shows a lift station / sewer / water item but there is no utility plan showing how the building is served (meter, lateral or force main, connection to the utility, hydrant coverage).",
+   "chk": "U09",
+   "sev": "major",
+   "detect": {
+    "kind": "absent",
+    "re": "UTILITY\\s+PLAN",
+    "when": "LIFT\\s+STATION|SEWER|WATER\\s+METER|FORCE\\s+MAIN"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K023",
+   "cat": "Site plan",
+   "title": "Legend without duplicates",
+   "comment": "Symbol legend repeats or mislabels entries (e.g. two 'Telephone Riser' symbols). Clean up the legend.",
+   "chk": "Q03",
+   "sev": "note",
+   "detect": {
+    "kind": "builtin",
+    "fn": "legenddup"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K024",
+   "cat": "Grading",
+   "title": "Grade falls away from the building",
+   "comment": "Spot elevations next to the building are at or above the FFE, so runoff is directed toward the building. Provide at least 6\" fall in the first 10 ft (2% on impervious) or a swale.",
+   "chk": "R03",
+   "sev": "major",
+   "detect": {
+    "kind": "builtin",
+    "fn": "ffe"
+   },
+   "src": "FERN Park 2611075 — FFE 97.00 vs 97.00 EP / 97.13 MEG"
+  },
+  {
+   "id": "K025",
+   "cat": "Grading",
+   "title": "Pond depth on plan matches the detail",
+   "comment": "Top/bottom elevations on the grading plan give a different depth than the pond / bioretention detail. Make the plan elevations match the detail (and the storage calcs).",
+   "chk": "D06",
+   "sev": "major",
+   "detect": {
+    "kind": "builtin",
+    "fn": "ponddepth"
+   },
+   "src": "FERN Park 2611075 — TOP 96.00 / BOT 95.00 vs detail EL -1.50"
+  },
+  {
+   "id": "K026",
+   "cat": "Stormwater",
+   "title": "Outfall pipe and structures shown",
+   "comment": "Notes or details call for an outlet pipe / overflow to an outfall, but no pipe, structure or invert is shown on the drainage plan. Show the full conveyance to the outfall with inverts.",
+   "chk": "D08",
+   "sev": "major",
+   "detect": {
+    "kind": "absent",
+    "re": "\\bINV(ERT)?\\b\\.?\\s*[=:]?\\s*\\d|\\bIE\\s*=?\\s*\\d",
+    "when": "OUTFALL|OUTLET\\s+PIPE"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K027",
+   "cat": "Stormwater",
+   "title": "Hydrology calcs and drainage area map in the set",
+   "comment": "The set cites hydrology / pre-post calcs that are not included, and there is no drainage area map. Add the DA map and calcs (or the stormwater report) so required storage can be verified.",
+   "chk": "D16",
+   "sev": "major",
+   "detect": {
+    "kind": "absent",
+    "re": "DRAINAGE\\s+AREA\\s+MAP|PRE[\\s-]*DEVELOPMENT\\s+DRAINAGE|POST[\\s-]*DEVELOPMENT\\s+DRAINAGE|TIME\\s+OF\\s+CONCENTRATION",
+    "when": "STORMWATER|BIORETENTION|POND|DETENTION|RETENTION"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K028",
+   "cat": "Stormwater",
+   "title": "Infiltration rate and SHWT from a geotech report",
+   "comment": "Design infiltration rate is assumed and SHWT is unknown. Reviewers need the geotechnical report (borings at each SCM, SHWT, field permeability) with the submittal, not before construction.",
+   "chk": "D07",
+   "sev": "major",
+   "detect": {
+    "kind": "regex",
+    "re": "\\(ASSUMED\\)|ASSUMED\\s+INFILTRATION|INFILTRATION\\s+RATE\\s*\\(ASSUMED|VERIFY\\s+BY\\s+GEOTECH",
+    "flags": "gi"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K029",
+   "cat": "Stormwater",
+   "title": "Areas in calcs match the stated geometry",
+   "comment": "Areas in the SCM table don't match the dimensions written beside them. Recheck the geometry against the plan.",
+   "chk": "D16",
+   "sev": "minor",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075 — 276 SF vs 41'×10'"
+  },
+  {
+   "id": "K030",
+   "cat": "Stormwater",
+   "title": "No text copied from another climate or project",
+   "comment": "Note refers to conditions that don't apply here (e.g. snow storage in Florida) — text copied from another project. Remove it.",
+   "chk": "D17",
+   "sev": "minor",
+   "detect": {
+    "kind": "builtin",
+    "fn": "climate"
+   },
+   "src": "FERN Park 2611075 — 'Do not store snow'"
+  },
+  {
+   "id": "K031",
+   "cat": "Stormwater",
+   "title": "Elevations in real datum, not relative",
+   "comment": "Detail elevations are relative (EL 0.00 = top of bank). Give NAVD88 elevations that match the grading plan.",
+   "chk": "G15",
+   "sev": "minor",
+   "detect": {
+    "kind": "regex",
+    "re": "RELATIVE\\s+TO\\s+TOP\\s+OF|EL\\.?\\s*0\\.00\\)|ASSUMED\\s+DATUM",
+    "flags": "gi"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K032",
+   "cat": "Stormwater",
+   "title": "Impervious area used in calcs is stated",
+   "comment": "Water-quality volume uses an impervious area that is not shown anywhere (note quotes a different figure). State the impervious area used and tie it to the site data table.",
+   "chk": "S04",
+   "sev": "minor",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075 — 752 CF ⇒ 7,219 SF vs 6,178 SF"
+  },
+  {
+   "id": "K033",
+   "cat": "Stormwater",
+   "title": "Nutrient analysis when the statewide rule applies",
+   "comment": "Notes invoke the revised statewide stormwater (nutrient) rule but no nutrient loading analysis (e.g. BMPTrains) is provided.",
+   "chk": "D10",
+   "sev": "major",
+   "detect": {
+    "kind": "absent",
+    "re": "BMPTRAINS|NUTRIENT\\s+LOAD(ING)?\\s+(ANALYSIS|CALC)|TN\\s+LOAD|TP\\s+LOAD",
+    "when": "STATEWIDE\\s+STORMWATER|NUTRIENT\\s+PERMITTING"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K034",
+   "cat": "General",
+   "title": "Open items left in the set",
+   "comment": "Text says an item is still to be confirmed / determined. Resolve it before submittal.",
+   "chk": "P05",
+   "sev": "minor",
+   "detect": {
+    "kind": "regex",
+    "re": "TO\\s+BE\\s+CONFIRMED|TO\\s+BE\\s+DETERMINED|\\bTBD\\b|\\bTBC\\b",
+    "flags": "gi"
+   },
+   "src": "FERN Park 2611075 — 'outfall ownership and invert to be confirmed'"
+  },
+  {
+   "id": "K035",
+   "cat": "Grading",
+   "title": "Flow arrows and minimum pavement slope",
+   "comment": "No flow arrows or slope labels; pavement between spots is flatter than 1%. Add arrows/slopes and meet the agency minimum pavement slope.",
+   "chk": "R04",
+   "sev": "minor",
+   "detect": {
+    "kind": "absent",
+    "re": "SLOPE\\s*[=:]?\\s*\\d|\\d+(\\.\\d+)?\\s*%\\s*(MIN\\.?\\s*)?SLOPE|\\bS\\s*=\\s*\\d+(\\.\\d+)?\\s*%",
+    "when": "GRADING\\s+(AND\\s+DRAIN|PLAN)"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K036",
+   "cat": "Drafting",
+   "title": "Tables native, Times New Roman, no fills",
+   "comment": "Table uses a non-Times font (e.g. the Civil 3D cut/fill table in Courier). Use a native table with Times New Roman and a plain black grid.",
+   "chk": "Q02",
+   "sev": "note",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "FERN Park 2611075"
+  },
+  {
+   "id": "K037",
+   "cat": "Stormwater",
+   "title": "Report text project-specific",
+   "comment": "Paragraph copied from another project in the report. Rewrite for this site.",
+   "chk": "D17",
+   "sev": "major",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "Norcross 2602111"
+  },
+  {
+   "id": "K038",
+   "cat": "Stormwater",
+   "title": "Dry well needs an overflow",
+   "comment": "Dry well / infiltration device at high capacity with no overflow device.",
+   "chk": "D09",
+   "sev": "major",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "Norcross 2602111"
+  },
+  {
+   "id": "K039",
+   "cat": "Stormwater",
+   "title": "Culvert freeboard vs downstream structure",
+   "comment": "Culvert appears undersized vs the downstream structure; show capacity with at least 1 ft freeboard at the 100-yr flow (HDS-5).",
+   "chk": "D11",
+   "sev": "major",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "Red Oak Circle, Frisco TX"
+  },
+  {
+   "id": "K040",
+   "cat": "Grading",
+   "title": "Study points on the grading plan",
+   "comment": "Show drainage areas and study points (points of discharge) with off-site conveyance on the grading plan.",
+   "chk": "R10",
+   "sev": "major",
+   "detect": {
+    "kind": "manual"
+   },
+   "src": "Tall Timbers, Montgomery Co. MD"
+  },
+  {
+   "id": "K041",
+   "cat": "General",
+   "title": "No preliminary / not-for-construction stamps",
+   "comment": "Remove 'preliminary' / 'not for construction' / 'draft' labels.",
+   "chk": "G12",
+   "sev": "major",
+   "detect": {
+    "kind": "regex",
+    "re": "\\bPRELIMINARY\\b|NOT\\s+FOR\\s+CONSTRUCTION|FOR\\s+REVIEW\\s+ONLY",
+    "flags": "gi"
+   },
+   "src": "Standing DOTec practice"
+  }
+ ]
+}
