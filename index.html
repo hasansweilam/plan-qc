@@ -27,10 +27,10 @@ a{color:inherit}
 
 <style>
 header{background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line)}
-.top{background:#fff;border-bottom:3px solid var(--teal)}
-.top div{max-width:1400px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
-.top img{height:46px;width:auto;display:block}
-.top span{color:#252525;font-size:14px;font-weight:600}
+.brand{background:#fff;border-bottom:3px solid var(--teal)}
+.brand div{max-width:1400px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.brand img{height:46px;width:auto;display:block}
+.brand span{color:#252525;font-size:14px;font-weight:600}
 .hd{max-width:1400px;margin:auto;padding:26px 16px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end}
 .hd h1{margin:0;font:800 clamp(34px,5vw,52px)/1.05 'Host Grotesk',Helvetica,sans-serif;letter-spacing:-.02em}
 .hd h1{color:var(--blue)}
@@ -44,7 +44,7 @@ nav a[href="#checklist"] .n{background:var(--red);color:#fff}
 @media(max-width:700px){.hd{grid-template-columns:1fr}}
 </style>
 <header>
-  <div class="top"><div><img src="data:image/png;base64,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" alt="DOTec Engineering"><span>Civil QA/QC · Plan review</span></div></div>
+  <div class="brand"><div><img src="data:image/png;base64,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" alt="DOTec Engineering"><span>Civil QA/QC · Plan review</span></div></div>
   <div class="hd"><h1>Plan QC</h1><p>Jurisdiction-specific checklist, requirements researched from official sources, and sheet-by-sheet markup with revision clouds. Your projects stay in this browser until you export.</p></div>
   <nav id="nav">
     <a href="#project">Project</a><a href="#checklist">Checklist<span class="n" id="nFail">0</span></a><a href="#review">Plan review<span class="n" id="nAnn">0</span></a><a href="#export">Export</a>
@@ -177,6 +177,8 @@ aside .ah{background:var(--soft)}aside .ah b{color:var(--blue)}
 .ed textarea{min-height:84px}
 .aibox{padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
 .aibox .msg{margin-top:6px;color:var(--mute)}
+.ed[hidden]{display:none}
+.asum{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.asum span{border:1px solid var(--line);border-radius:12px;padding:1px 9px;font-size:13px}.asum .f{color:var(--red);border-color:var(--red)}.asum .p{color:var(--ok);border-color:var(--ok)}
 @media(max-width:980px){.rv{grid-template-columns:1fr}aside{max-height:none}#pages{height:70vh}}
 </style>
 <section class="view" id="v-review">
@@ -198,6 +200,7 @@ aside .ah{background:var(--soft)}aside .ah b{color:var(--blue)}
     </div>
     <aside>
       <div class="ah"><b id="annHead">Comments</b><div class="hint" id="pdfName">No PDF loaded</div></div>
+      <div class="aibox" id="autoBox"></div>
       <div class="aibox" id="aiBox"></div>
       <div id="annList"></div>
       <div class="ed" id="ed" hidden>
@@ -558,7 +561,7 @@ async function openPdf(file){
     const cv=document.createElement("canvas"),svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox",`0 0 ${vp.width} ${vp.height}`);svg.setAttribute("preserveAspectRatio","none");
     const lb=document.createElement("div");lb.className="lbl";lb.textContent="Sheet "+(i+1)+" of "+doc.numPages;el.append(lb,cv,svg);box.appendChild(el);
     const pg={i,p,vp,w:vp.width,h:vp.height,el,cv,svg,rz:0};pages.push(pg);bindPage(pg);drawAnns(pg)}
-  $("pdfName").textContent=file.name+" · "+doc.numPages+" sheets";layout();renderList();renderAI()}
+  $("pdfName").textContent=file.name+" · "+doc.numPages+" sheets";layout();renderList();renderAI();autoRes=null;renderAuto();runAuto()}
 function svgPt(pg,e){const r=pg.svg.getBoundingClientRect();return[(e.clientX-r.left)/r.width*pg.w,(e.clientY-r.top)/r.height*pg.h]}
 function bindPage(pg){let st=null,prev=null,mv=null;
   pg.svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;const pt=svgPt(pg,e),gid=e.target.closest("g")?.dataset.id;
@@ -588,7 +591,7 @@ $("eDel").onclick=()=>{const a=cur();if(!a)return;P.ann=P.ann.filter(x=>x!==a);s
 $("eDone").onclick=()=>selectAnn(null);
 function renderList(){const L=[...P.ann].sort((a,b)=>a.page-b.page||a.n-b.n);$("nAnn").textContent=P.ann.filter(a=>a.st!=="closed").length;
   $("annHead").textContent=`Comments (${P.ann.length})`;
-  $("annList").innerHTML=L.length?L.map(a=>`<div class="an${a.id===sel?" sel":""}" data-id="${a.id}" tabindex="0"><div class="top"><span class="no">${a.n}</span>Sheet ${a.page+1} · ${esc(a.sev)}${a.chk?" · "+esc(a.chk):""}${a.src==="ai"?' <span class="ai">AI</span>':""}${a.st!=="open"?" · "+(a.st==="verify"?"to verify":"closed"):""}</div><div class="cm">${esc(a.cm||"(no comment yet)")}</div></div>`).join(""):'<p class="hint" style="padding:12px">No markups yet. Pick Cloud and drag around an error.</p>';renderExport()}
+  $("annList").innerHTML=L.length?L.map(a=>`<div class="an${a.id===sel?" sel":""}" data-id="${a.id}" tabindex="0"><div class="top"><span class="no">${a.n}</span>Sheet ${a.page+1} · ${esc(a.sev)}${a.chk?" · "+esc(a.chk):""}${a.src==="ai"?' <span class="ai">AI</span>':a.src==="auto"?' <span class="ai">Auto</span>':""}${a.st!=="open"?" · "+(a.st==="verify"?"to verify":"closed"):""}</div><div class="cm">${esc(a.cm||"(no comment yet)")}</div></div>`).join(""):'<p class="hint" style="padding:12px">No markups yet. Pick Cloud and drag around an error.</p>';renderExport()}
 $("annList").onclick=e=>{const d=e.target.closest(".an");if(!d)return;selectAnn(d.dataset.id);const a=cur(),pg=pages[a.page];if(pg){const b=annBox(a),z=fitZ*zoom;$("pages").scrollTo({top:pg.el.offsetTop+b[1]*z-120,left:pg.el.offsetLeft+b[0]*z-120,behavior:"smooth"})}};
 $("tb").onclick=e=>{const t=e.target.dataset.t;if(!t)return;tool=t;document.querySelectorAll("#tb [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));pages.forEach(drawAnns)};
 const setZ=z=>{const box=$("pages"),fx=(box.scrollLeft+box.clientWidth/2)/box.scrollWidth,fy=(box.scrollTop+box.clientHeight/2)/box.scrollHeight;zoom=Math.max(.25,Math.min(8,z));layout();box.scrollLeft=fx*box.scrollWidth-box.clientWidth/2;box.scrollTop=fy*box.scrollHeight-box.clientHeight/2};
@@ -601,10 +604,100 @@ document.addEventListener("keydown",e=>{if(location.hash!=="#review"||/INPUT|TEX
   if(m){document.querySelector(`#tb [data-t=${m}]`).click()}else if((e.key==="Delete"||e.key==="Backspace")&&sel){e.preventDefault();$("eDel").click()}else if(e.key==="Escape")selectAnn(null)});
 new ResizeObserver(()=>layout()).observe($("pages"));
 
+
+/* ---------- Automatic rule-based check (runs anywhere, no AI) ---------- */
+let autoRes=null,autoBusy=false;
+function renderAuto(){const b=$("autoBox");if(!doc){b.innerHTML='<b>Automatic check</b><div class="msg">Open the plan set PDF and the tool checks every sheet for you.</div>';return}
+  b.innerHTML=`<b>Automatic check</b><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="pri" id="autoGo"${autoBusy?" disabled":""}>${autoBusy?"Checking…":autoRes?"Run again":"Run automatic check"}</button></div><div class="msg" id="autoMsg">${autoRes?esc(autoRes.msg):"Reads the text on every sheet: stamps, site and disturbed area across sheets, address, project no., flood zone/FIRM, datum, benchmark, scale, sheet index, PE seal, 811 note, FFE, zoning, fonts, sheet sizes, dates."}</div>${autoRes?`<div class="asum"><span class="f">${autoRes.fail} failed</span><span class="p">${autoRes.pass} passed</span><span>${autoRes.note} to verify</span></div>`:""}`;
+  $("autoGo").onclick=runAuto}
+async function pageText(pg){const tc=await pg.p.getTextContent(),U=pdfjsLib.Util,vp=pg.vp,items=[];let str="";
+  for(const it of tc.items){if(!it.str||!it.str.trim()){if(it.hasEOL)str+=" ";continue}
+    const t=U.transform(vp.transform,it.transform),h=Math.hypot(t[2],t[3])||8,dl=Math.hypot(t[0],t[1])||1,dx=t[0]/dl,dy=t[1]/dl,w=(it.width||it.str.length*h*.5)*vp.scale,ux=dy,uy=-dx;
+    const xs=[t[4],t[4]+dx*w,t[4]+ux*h,t[4]+dx*w+ux*h],ys=[t[5],t[5]+dy*w,t[5]+uy*h,t[5]+dy*w+uy*h];
+    items.push({s:it.str,a:str.length,b:str.length+it.str.length,box:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],h,font:it.fontName});str+=it.str+" "}
+  return{str,items}}
+function boxFor(T,a,b){let bx=null;for(const it of T.items){if(it.b<=a||it.a>=b)continue;bx=bx?[Math.min(bx[0],it.box[0]),Math.min(bx[1],it.box[1]),Math.max(bx[2],it.box[2]),Math.max(bx[3],it.box[3])]:[...it.box]}return bx}
+function toSF(v,u){const n=parseFloat(String(v).replace(/,/g,""));return/^a/i.test(u)?n*43560:n}
+async function runAuto(){if(autoBusy||!doc)return;autoBusy=true;renderAuto();const msg=t=>{const m=$("autoMsg");if(m)m.textContent=t};
+  P.ann=P.ann.filter(a=>a.src!=="auto");const T=[],res={},notes=[];let nf=0,np=0,nn=0;
+  const set=(id,v)=>{if(!id)return;if(v==="fail"||!res[id])res[id]=v};
+  const uid=()=>"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const add=(page,box,cm,chk,sev="major",st="open")=>{const pg=pages[page];if(!pg)return;
+    if(box){const pad=Math.max(4,fs(pg)*.6);P.ann.push({type:"cloud",page,x0:box[0]-pad,y0:box[1]-pad,x1:box[2]+pad,y1:box[3]+pad,cm,sev,chk,st,src:"auto",id:uid(),n:++P.seq})}
+    else{const k=P.ann.filter(a=>a.page===page&&a.src==="auto"&&a.type==="text").length;P.ann.push({type:"text",page,tx:pg.w*.03,ty:pg.h*.05+k*fs(pg)*4.2,cm,sev,chk,st,src:"auto",id:uid(),n:++P.seq})}};
+  try{
+  for(const pg of pages){msg(`Reading sheet ${pg.i+1} of ${pages.length}…`);let t;try{t=await pageText(pg)}catch(e){t={str:"",items:[]}}
+    t.fonts=new Set();try{await pg.p.getOperatorList();for(const it of t.items){try{const f=pg.p.commonObjs.get(it.font);if(f&&f.name)t.fonts.add(f.name.replace(/^[A-Z]{6}\+/,""))}catch(e){}}}catch(e){}
+    T.push(t)}
+  msg("Running checks…");const plan=T.map(t=>t.str.length>40),all=T.map(t=>t.str).join(" \n ");
+  // stamps
+  let stamps=0;T.forEach((t,i)=>{for(const m of t.str.matchAll(/\b(PRELIMINARY|NOT\s+FOR\s+CONSTRUCTION|NOT\s+RELEASED\s+FOR\s+CONSTRUCTION|FOR\s+REVIEW\s+ONLY|DRAFT|CONCEPTUAL)\b/gi)){stamps++;add(i,boxFor(t,m.index,m.index+m[0].length),`Remove the "${m[0]}" label from the sheet.`,"G12")}});set("G12",stamps?"fail":"pass");
+  // areas across sheets
+  const areaCheck=(re,label,chk)=>{const vals=[];T.forEach((t,i)=>{for(const m of t.str.matchAll(re)){const v=toSF(m[1],m[2]);if(v>0)vals.push({i,v,box:boxFor(t,m.index,m.index+m[0].length)})}});
+    if(!vals.length)return 0;const base=vals[0].v,bad=vals.some(x=>Math.abs(x.v-base)/base>.015);
+    if(bad){const list=vals.map(x=>`sheet ${x.i+1}: ${Math.round(x.v).toLocaleString("en-US")} SF`).join("; ");vals.forEach(x=>add(x.i,x.box,`${label} differs between sheets — ${list}. Use one value everywhere.`,chk));set(chk,"fail")}else set(chk,"pass");return vals.length};
+  const AREA="\\s*[:=]?\\s*(?:±|\\+\\/-|\\+-|APPROX\\.?)?\\s*([\\d,]+(?:\\.\\d+)?)\\s*(SQ\\.?\\s*FT\\.?|S\\.F\\.?|SF|AC(?:RES)?\\.?)";
+  const nArea=areaCheck(new RegExp("(?:SITE|LOT|TRACT|PARCEL|PROPERTY|GROSS)\\s+AREA"+AREA,"gi"),"Site area","G05");
+  if(!nArea){add(0,null,"No site area found anywhere in the set. Add it to the site data table / cover.","S03","minor","verify");set("S03","fail")}
+  if(P.s.site||P.s.ec)areaCheck(new RegExp("(?:DISTURBED|DISTURBANCE|LIMITS?\\s+OF\\s+DISTURBANCE|L\\.?O\\.?D\\.?)\\s*(?:AREA)?"+AREA,"gi"),"Disturbed area","R08");
+  // address
+  const am=(P.addr||"").match(/^\s*(\d+[A-Z]?)\s+([A-Za-z0-9 .]+?)(?:,|$)/);
+  if(am){const num=am[1],word=(am[2].split(/\s+/).find(w=>w.length>3&&!/^(north|south|east|west)$/i.test(w))||am[2].split(/\s+/)[0]).toUpperCase(),miss=[];
+    T.forEach((t,i)=>{if(!plan[i])return;const U=t.str.toUpperCase();if(!(U.includes(num)&&U.includes(word)))miss.push(i)});
+    miss.forEach(i=>add(i,null,`Project address (${num} … ${word}) not found on this sheet.`,"G01","minor","verify"));set("G01",miss.length?"fail":"pass")}
+  // project number
+  if(P.projNo){const miss=[];T.forEach((t,i)=>{if(plan[i]&&!t.str.includes(P.projNo))miss.push(i)});miss.forEach(i=>add(i,null,`Project no. ${P.projNo} not found on this sheet.`,"G11","minor","verify"));set("G11",miss.length?"fail":"pass")}
+  // flood zone / FIRM
+  const zre=/FLOOD\s+ZONE\s*[:\-]?\s*"?(AE|AH|AO|A|VE|V|X|D)\b/gi,zones=[...all.matchAll(zre)].map(m=>m[1].toUpperCase()),firm=/\b\d{5}C\d{4}[A-Z]\b/i.test(all);
+  if(!zones.length){add(0,null,"No flood zone statement found (zone, FIRM panel and effective date).","G08",P.f.flood?"major":"minor","verify");set("G08","fail")}
+  else if(new Set(zones).size>1){T.forEach((t,i)=>{for(const m of t.str.matchAll(zre))add(i,boxFor(t,m.index,m.index+m[0].length),`Flood zone stated differently across sheets (${[...new Set(zones)].join(", ")}). Confirm against the FEMA FIRM.`,"G08")});set("G08","fail")}
+  else if(!firm){add(0,null,`Flood zone ${zones[0]} is stated but no FIRM panel number (e.g. 12121C0142C) was found.`,"G08","minor","verify");set("G08","fail")}else set("G08","pass");
+  // datum & benchmark
+  const vd=/NAVD|NGVD/i.test(all),hd=/NAD\s*'?\s*(83|27)|STATE\s+PLANE/i.test(all),bm=/BENCH\s*MARK|\bB\.?M\.?\s*#?\s*\d|\bTBM\b/i.test(all);
+  if(!vd||!bm){add(0,null,`Missing ${[!vd&&"vertical datum (NAVD88/NGVD29)",!bm&&"benchmark"].filter(Boolean).join(" and ")}.`,"G15","major","verify");set("G15","fail")}else set("G15","pass");
+  if(!hd)notes.push("No horizontal datum (NAD83 / state plane) found.");
+  // scale
+  const noScale=[];T.forEach((t,i)=>{if(i>0&&plan[i]&&!/SCALE|1"\s*=|1''\s*=|\bNTS\b|N\.T\.S\./i.test(t.str))noScale.push(i)});noScale.forEach(i=>add(i,null,"No scale found on this sheet (graphic scale, 1\"=XX' or NTS).","G13","minor","verify"));set("G13",noScale.length?"fail":"pass");
+  // sheet index & numbers
+  const idRe=/\b([CGLEUDSP]{1,2}-?\d{1,2}(?:\.\d{1,2})?)\b/g,norm=x=>x.toUpperCase().replace(/^([A-Z]+)-?/,"$1-");
+  const own=T.map(t=>{let best=null;for(const it of t.items){const m=it.s.trim().match(/^([CGLEUDSP]{1,2}-?\d{1,2}(?:\.\d{1,2})?)$/i);if(!m)continue;const sc=it.box[0]+it.box[1]+it.h*30;if(!best||sc>best.sc)best={id:norm(m[1]),sc,box:it.box}}return best});
+  const idx=new Set([...(T[0]?T[0].str:"").matchAll(idRe)].map(m=>norm(m[1])));
+  if(idx.size>=3){const owned=new Set(own.filter(Boolean).map(o=>o.id)),listedMissing=[...idx].filter(x=>!owned.has(x)),notListed=own.map((o,i)=>o&&!idx.has(o.id)?i:-1).filter(i=>i>0);
+    if(listedMissing.length)add(0,null,`Sheet index lists ${listedMissing.join(", ")} but no sheet with that number is in this PDF.`,"G02","major","verify");
+    notListed.forEach(i=>add(i,own[i].box,`Sheet ${own[i].id} is not in the cover sheet index.`,"G02","major","verify"));set("G02",listedMissing.length||notListed.length?"fail":"pass")}
+  const dup={};own.forEach((o,i)=>{if(o)(dup[o.id]=dup[o.id]||[]).push(i)});Object.entries(dup).filter(([k,v])=>v.length>1).forEach(([k,v])=>{v.forEach(i=>add(i,own[i].box,`Sheet number ${k} is used on ${v.length} sheets.`,"G02"));set("G02","fail")});
+  // seal
+  const seal=/P\.\s?E\.|PROFESSIONAL\s+ENGINEER|LICENSE\s*(NO|#)|REG(ISTRATION)?\.?\s*(NO|#)|\bSEAL\b/i,noSeal=[];T.forEach((t,i)=>{if(plan[i]&&!seal.test(t.str))noSeal.push(i)});noSeal.forEach(i=>add(i,null,"No engineer seal / P.E. licence block text found on this sheet.","G09","minor","verify"));set("G09",noSeal.length?"fail":"pass");
+  // 811
+  if(/\b811\b|CALL\s+BEFORE\s+YOU\s+DIG|ONE[\s-]?CALL|DIG\s*SAFE|MISS\s+UTILITY|DIG\s*TESS|CALIFORNIA\s+811|USA\s+NORTH|DIGALERT/i.test(all))set("N05","pass");else{add(0,null,"No 811 / one-call utility locate note found in the set.","N05","major","verify");set("N05","fail")}
+  // FFE
+  if(P.s.site){if(/F\.?F\.?E\.?|FINISHED\s+FLOOR|FIN\.?\s*FLR/i.test(all))set("R02","pass");else{add(0,null,"No finished floor elevation (FFE) label found.","R02","major","verify");set("R02","fail")}}
+  // zoning
+  if(/ZON(ING|ED)\b/i.test(all))set("G07","pass");else{add(0,null,"No zoning designation found.","G07","minor","verify");set("G07","fail")}
+  // jurisdiction named
+  if(P.city&&!all.toUpperCase().includes(P.city.toUpperCase())){add(0,null,`"${P.city}" is not named anywhere in the set — confirm the notes cite the correct jurisdiction.`,"N03","minor","verify");set("N03","fail")}
+  // fonts
+  const fonts=new Set();T.forEach(t=>t.fonts&&t.fonts.forEach(f=>fonts.add(f)));const nonT=[...fonts].filter(f=>!/times/i.test(f));
+  if(fonts.size){if(nonT.length){add(0,null,`Fonts other than Times New Roman in the PDF: ${nonT.slice(0,8).join(", ")}${nonT.length>8?"…":""}.`,"Q03","note","verify");set("Q03","fail")}else set("Q03","pass")}
+  // searchable text, sheet size
+  const noTxt=plan.map((v,i)=>v?-1:i).filter(i=>i>=0);noTxt.forEach(i=>add(i,null,"This sheet has no searchable text (plotted as an image or text exploded), so automatic checks skipped it.","Q06","note","verify"));
+  const sizes=new Set(pages.map(p=>[Math.round(Math.max(p.w,p.h)),Math.round(Math.min(p.w,p.h))].join("x")));
+  if(sizes.size>1){add(0,null,`Sheets are not all the same size: ${[...sizes].map(s=>s.split("x").map(v=>(v/72).toFixed(0)).join("×")+" in").join(", ")}.`,"Q06","minor");set("Q06","fail")}else if(!noTxt.length)set("Q06","pass");
+  // dates
+  const ds=new Set(T.map(t=>{const d=[...t.str.matchAll(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})\b/g)].map(m=>{let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[1]-1,+m[2])}).filter(d=>!isNaN(d)&&d.getFullYear()>2000&&d.getFullYear()<2100);return d.length?new Date(Math.max(...d)).toDateString():null}).filter(Boolean));
+  if(ds.size>1)notes.push(`Latest dates differ between sheets (${[...ds].join("; ")}) — confirm revision dates are current.`);
+  // apply to checklist without overwriting your own marks
+  P.auto=P.auto||{};for(const[id,v]of Object.entries(res)){if(!P.st[id]||P.st[id]===P.auto[id]){P.st[id]=v;P.auto[id]=v}v==="fail"?nf++:np++}
+  nn=P.ann.filter(a=>a.src==="auto"&&a.st==="verify").length;
+  if(notes.length){const base=(P.nt.P07||"").split("\nAuto check:")[0].replace(/^Auto check:.*$/s,"");P.nt.P07=[base,"Auto check: "+notes.join(" ")].filter(Boolean).join("\n")}
+  autoRes={fail:nf,pass:np,note:nn,msg:`Checked ${pages.length} sheets: ${nf} checks failed, ${np} passed${notes.length?", "+notes.length+" notes added to P07":""}. Findings are clouded (marked Auto) and set on the checklist.`};
+  }catch(e){console.error(e);autoRes={fail:nf,pass:np,note:nn,msg:"Automatic check stopped: "+(e.message||e)}}
+  autoBusy=false;save();pages.forEach(drawAnns);renderList();renderChecklist();renderAuto()}
+
 /* ---------- AI review (only inside Claude) ---------- */
 let sample=null,aiRun=null;
 function renderAI(){const b=$("aiBox");
-  if(!sample){b.innerHTML='<span class="hint">AI sheet review is available when this tool is opened in Claude. Manual markup works everywhere.</span>';return}
+  if(!sample){b.innerHTML='<span class="hint">Deeper AI review of the drawings themselves runs when this tool is opened in Claude.</span>';return}
   if(!doc){b.innerHTML='<b>AI first pass</b><div class="msg">Open a PDF, then let Claude scan each sheet against this checklist and cloud what it finds.</div>';return}
   b.innerHTML=`<b>AI first pass</b><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="pri" id="aiGo">${aiRun?"Stop":"Scan all sheets"}</button><button id="aiOne">Scan this sheet</button></div><div class="msg" id="aiMsg">Findings come in as clouds marked AI and “to verify”. Confirm each one against the code before sending.</div>`;
   $("aiGo").onclick=()=>aiRun?(aiRun.abort(),aiRun=null,renderAI()):scan([...pages.keys()]);
@@ -702,7 +795,7 @@ $("xPdf").onclick=async()=>{const m=$("exMsg");if(!bytes||!doc){m.textContent="O
       lines.forEach((l,k)=>txt(l,bx+f*.5,by+lh*(k+1)-f*.15,f,tr));txt(String(a.n),bx,by-f*.3,f*.85,tb)}}
   // summary sheet(s): plain black grid, Times
   const W=792,H=612,M=36,cols=[["No.",34],["Sheet",44],["Severity",58],["Check",46],["Status",62],["Comment",476]],sz=10,lh=12.5,blk=rgb(0,0,0);
-  let logo=null;{try{const d=document.querySelector(".top img").src.split(",")[1],bin=atob(d),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);logo=await out.embedPng(u8)}catch(e){}}
+  let logo=null;{try{const d=document.querySelector(".brand img").src.split(",")[1],bin=atob(d),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);logo=await out.embedPng(u8)}catch(e){}}
   let sp=null,y=0;const head=()=>{sp=out.addPage([W,H]);y=H-M;if(logo){const lh2=34,lw=logo.width*lh2/logo.height;sp.drawImage(logo,{x:W-M-lw,y:y-lh2+6,width:lw,height:lh2})}sp.drawText("Plan review comments",{x:M,y:y-14,size:16,font:tb,color:blk});y-=22;
     sp.drawText([P.addr,P.projNo&&"Project "+P.projNo,"Reviewed by "+(P.reviewer||""),new Date().toLocaleDateString("en-US")].filter(Boolean).join("   |   "),{x:M,y:y-10,size:10,font:tr,color:blk});y-=24;row(cols.map(c=>c[0]),tb)};
   const row=(cells,font)=>{const wr=cells.map((c,i)=>{const w=cols[i][1]-8,o=[];let l="";for(const t of String(c).split(/\s+/)){const n=(l?l+" ":"")+t;if(font.widthOfTextAtSize(n,sz)>w&&l){o.push(l);l=t}else l=n}o.push(l);return o}),h=Math.max(...wr.map(x=>x.length))*lh+6;
@@ -718,7 +811,7 @@ $("xXls").onclick=async()=>{const m=$("exMsg");if(!window.XLSX){m.textContent="E
     ws["!cols"]=widths.map(w=>({wch:w}));return ws};
   const stl={pass:"Pass",fail:"Fail",na:"N/A"},wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,sheet("QC Checklist",["ID","Section","Check","Status","Notes","Basis / lesson"],allItems().map(i=>[i.id,i.sec,i.text,stl[P.st[i.id]]||"",P.nt[i.id]||"",i.why||""]),[7,22,70,9,40,45]),"Checklist");
-  XLSX.utils.book_append_sheet(wb,sheet("Plan Review Comments",["No.","Sheet","Severity","Check","Status","Source","Comment"],sorted().map(a=>[a.n,a.page+1,a.sev,a.chk||"",a.st==="verify"?"To verify":a.st,a.src==="ai"?"AI":"Reviewer",a.cm||""]),[6,7,10,8,11,10,80]),"Comments");
+  XLSX.utils.book_append_sheet(wb,sheet("Plan Review Comments",["No.","Sheet","Severity","Check","Status","Source","Comment"],sorted().map(a=>[a.n,a.page+1,a.sev,a.chk||"",a.st==="verify"?"To verify":a.st,a.src==="ai"?"AI":a.src==="auto"?"Auto check":"Reviewer",a.cm||""]),[6,7,10,8,11,10,80]),"Comments");
   const out=XLSX.write(wb,{bookType:"xlsx",type:"array"});m.textContent=await deliver(fname("QC checklist.xlsx"),out,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")};
 $("xJson").onclick=async()=>{$("exMsg").textContent=await deliver(fname("QC backup.json"),JSON.stringify(P,null,1),"application/json")};
 $("iJson").onclick=()=>$("jfile").click();
@@ -735,7 +828,7 @@ function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.sl
 addEventListener("hashchange",route);
 function renderAll(){renderJur();renderChecklist();renderList();renderExport();renderRS()}
 const last=LS.get("pqc:last");if(last&&LS.get("pqc:"+last))load(last);else{fillProject();renderAll()}
-renderSaved();route();renderAI();
+renderSaved();route();renderAI();renderAuto();
 (async()=>{if(!window.claude||!window.claude.use)return;try{downloads=await claude.use("downloads")}catch(e){}try{sample=await claude.use("sample")}catch(e){}renderAI();renderRS()})();
 }
 </script>
