@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan QC</title>
+<meta name="claude:search" content="A civil plan-set quality-control tool. Enter a project address to get a checklist adapted to the state, county and city, mark each item pass, fail or N/A, then upload the PDF plan set to draw revision clouds, highlights and leader callouts on the sheets. A researcher searches official codes and agency manuals for the location and scope and adds each requirement with its pass/fail value and source. It exports the marked-up PDF and the checklist as an Excel workbook. Blue and white engineering-firm styling; similar to a plan-review redline tool or QA/QC checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#16181f);--ink:light-dark(#2b2d33,#d9dbe3);--mute:light-dark(#6b6e78,#8f93a1);--line:light-dark(#e3e5ee,#2b2e39);--soft:light-dark(#f1f3f9,#1d2029);--blue:light-dark(#2f45c9,#8b9bf0);--tint:light-dark(#e8ebfa,#232843);--teal:light-dark(#4fb8a6,#5dceba);--red:light-dark(#c8324f,#e0647c);--ok:light-dark(#2f8a6e,#63c3a4);--na:light-dark(#8a8d96,#7d8190)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Host Grotesk',Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%}
+button{cursor:pointer;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:8px 14px;min-height:40px;font-weight:600}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}button.red{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[disabled]{opacity:.45;cursor:default}
+a{color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line)}
+.top{background:#fff;border-bottom:3px solid var(--teal)}
+.top div{max-width:1400px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.top img{height:46px;width:auto;display:block}
+.top span{color:#252525;font-size:14px;font-weight:600}
+.hd{max-width:1400px;margin:auto;padding:26px 16px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end}
+.hd h1{margin:0;font:800 clamp(34px,5vw,52px)/1.05 'Host Grotesk',Helvetica,sans-serif;letter-spacing:-.02em}
+.hd h1{color:var(--blue)}
+.hd p{margin:0;color:var(--mute);font-size:15px;max-width:62ch}
+nav{max-width:1400px;margin:auto;padding:18px 16px 0;display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;padding:11px 18px;border-radius:8px 8px 0 0;color:var(--mute);border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{background:var(--bg);color:var(--blue);border-bottom-color:var(--blue)}
+nav .n{display:inline-block;min-width:22px;text-align:center;font-size:13px;background:var(--tint);color:var(--blue);border-radius:11px;padding:0 6px;margin-left:6px}
+nav a[href="#checklist"] .n{background:var(--red);color:#fff}
+@media(max-width:700px){.hd{grid-template-columns:1fr}}
+</style>
+<header>
+  <div class="top"><div><img src="data:image/png;base64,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" alt="DOTec Engineering"><span>Civil QA/QC · Plan review</span></div></div>
+  <div class="hd"><h1>Plan QC</h1><p>Jurisdiction-specific checklist, requirements researched from official sources, and sheet-by-sheet markup with revision clouds. Your projects stay in this browser until you export.</p></div>
+  <nav id="nav">
+    <a href="#project">Project</a><a href="#checklist">Checklist<span class="n" id="nFail">0</span></a><a href="#review">Plan review<span class="n" id="nAnn">0</span></a><a href="#export">Export</a>
+  </nav>
+</header>
+
+<style>
+main{max-width:1400px;margin:auto;padding:24px 16px 60px}
+section.view{display:none}section.view.on{display:block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:600}
+label span{display:block;margin-bottom:4px}
+.big{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-bottom:18px}
+.big input{font-size:20px;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px}
+h2{font:800 30px/1.1 'Host Grotesk',sans-serif;letter-spacing:-.01em;margin:28px 0 12px}
+h2:first-child{margin-top:0}
+h3{font-size:18px;margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:4px;padding:8px 12px;font-weight:500;cursor:pointer;min-height:44px}
+.chip input{width:20px;height:20px;accent-color:var(--blue)}
+.chip:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.jur{border-left:6px solid var(--blue);padding:12px 16px;background:var(--soft);margin:16px 0;border-radius:0 8px 8px 0}
+.jur a{color:var(--blue);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px;font-size:15px}
+.hint{color:var(--mute);font-size:14px}
+</style>
+<main>
+<section class="view" id="v-project">
+  <h2>Project</h2>
+  <div class="big">
+    <label><span>Project address</span><input id="addr" placeholder="e.g. 4111 Pleasant Valley Rd, Raleigh, NC 27612" autocomplete="off"></label>
+    <button class="pri" id="btnParse">Build checklist</button>
+  </div>
+  <div class="grid2">
+    <label><span>City / Town</span><input id="city"></label>
+    <label><span>County</span><input id="county" placeholder="Needed for Florida water management district"></label>
+    <label><span>State</span><select id="state"></select></label>
+    <label><span>Project no.</span><input id="projNo" placeholder="e.g. 2605081"></label>
+    <label><span>Project / client name</span><input id="projName"></label>
+    <label><span>Reviewer</span><input id="reviewer" placeholder="Hasan Sweilam"></label>
+  </div>
+  <h3>Scope of this set</h3>
+  <div class="chips" id="scopes"></div>
+  <h3>Site conditions</h3>
+  <div class="chips" id="flags"></div>
+  <div id="jurBox"></div>
+  <p class="hint">Saved projects: <span id="saved"></span></p>
+</section>
+
+<style>
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--soft);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.prog div{padding:10px 14px;border-right:1px solid var(--line)}.prog div:last-child{border:0}
+.prog b{display:block;font:800 34px/1 'Host Grotesk',sans-serif}
+.prog .f b{color:var(--red)}.prog .p b{color:var(--ok)}
+.bar{height:8px;background:var(--soft);margin:-16px 0 16px;display:flex}.bar i{display:block;height:100%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;background:var(--tint);border-left:5px solid var(--blue);border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.rs b{font-size:20px;color:var(--blue)}.rs p{margin:4px 0 0;color:var(--mute);font-size:15px;max-width:75ch}
+.rsb{display:flex;gap:8px;flex-wrap:wrap}
+.rsp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;font-size:13px}.rsp:empty{display:none}
+.rsp span{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:2px 10px}.rsp span.ok{border-color:var(--teal);color:var(--ok)}.rsp span.run{border-color:var(--blue);color:var(--blue)}
+@media(max-width:640px){.rs{grid-template-columns:1fr}}
+.tools input{max-width:280px}
+.sec{margin-top:22px}
+.sec>h3{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px;margin:0}
+.sec>h3 small{color:var(--mute);font-weight:500}
+.it{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.it .id{font-weight:800;color:var(--mute)}
+.it.fail .id{color:var(--red)}.it.pass .id{color:var(--ok)}
+.it .tx{font-weight:500}
+.it .why{font-size:14px;color:var(--mute);margin-top:3px}
+.it .why.j{color:var(--blue)}
+.it .bar{display:inline-block;margin-top:4px;font-weight:700;color:var(--blue);background:var(--soft);border-radius:4px;padding:1px 8px}
+.it .src{font-size:13px;margin-top:3px}.it .src a{color:var(--blue)}
+.it textarea{margin-top:8px;min-height:40px;font-size:15px;display:none}
+.it.fail textarea,.it.hasnote textarea{display:block}
+.st{display:flex;gap:4px}
+.st button{min-width:48px;padding:6px 8px;font-size:14px;color:var(--mute)}
+.st button.on[data-s=pass]{background:var(--ok);border-color:var(--ok);color:#fff}
+.st button.on[data-s=fail]{background:var(--red);border-color:var(--red);color:#fff}
+.st button.on[data-s=na]{background:var(--na);border-color:var(--na);color:#fff}
+.it .acts{display:flex;gap:10px;font-size:14px;margin-top:4px}
+.it .acts button{min-height:30px;padding:2px 8px;font-size:13px;border-width:1px}
+@media(max-width:640px){.it{grid-template-columns:40px minmax(0,1fr)}.st{grid-column:2}.prog b{font-size:26px}}
+</style>
+<section class="view" id="v-checklist">
+  <h2 id="clTitle">Checklist</h2>
+  <div class="prog" id="prog"></div>
+  <div class="bar" id="bar"></div>
+  <div class="rs" id="rs">
+    <div><b>Requirements researcher</b><p id="rsTxt">Searches the official code, design manuals and agency sites for this address and scope, then adds each requirement with its pass/fail value and source.</p></div>
+    <div class="rsb"><button class="pri" id="rsGo">Research requirements</button><button id="rsClr" hidden>Clear researched</button></div>
+    <div class="rsp" id="rsP"></div>
+  </div>
+  <div class="tools">
+    <input id="q" placeholder="Search items" type="search">
+    <select id="filt" style="max-width:200px"><option value="">All items</option><option value="open">Not checked</option><option value="fail">Failed</option><option value="j">Jurisdiction items</option></select>
+    <button id="btnAddItem">Add custom item</button>
+  </div>
+  <div id="cl"></div>
+</section>
+
+<style>
+.rv{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.tb{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:10px;align-items:center}
+.tb button{min-height:40px;padding:6px 10px;font-size:14px}
+.tb button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tb .sp{flex:1}
+.tb .z{font-weight:700;min-width:52px;text-align:center}
+#pages{background:light-dark(#e9ebf1,#101218);border:1px solid var(--line);height:min(78vh,1100px);overflow:auto;padding:16px;position:relative}
+.pg{position:relative;margin:0 auto 18px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.pg canvas{display:block;width:100%;height:100%}
+.pg svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.pg .lbl{position:absolute;left:0;top:-16px;font-size:12px;color:var(--mute);font-weight:700}
+.drop{border:3px dashed var(--line);padding:48px 20px;text-align:center;border-radius:6px}
+.drop b{display:block;font:800 26px/1.2 'Host Grotesk',sans-serif;margin-bottom:6px}
+.drop.over{border-color:var(--blue)}
+aside{border:1px solid var(--line);border-radius:8px;overflow:hidden;max-height:min(84vh,1180px);display:flex;flex-direction:column}
+aside .ah{padding:10px 12px;border-bottom:1px solid var(--line)}
+aside .ah{background:var(--soft)}aside .ah b{color:var(--blue)}
+#annList{overflow:auto;flex:1}
+.an{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.an.sel{background:var(--soft);box-shadow:inset 5px 0 0 var(--blue)}
+.an .top{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);font-weight:600}
+.an .no{background:var(--red);color:#fff;border-radius:11px;padding:0 7px;font-weight:800}
+.an .ai{border:1px solid var(--mute);border-radius:3px;padding:0 4px}
+.an .cm{margin-top:4px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ed{display:grid;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--soft)}
+.ed .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ed textarea{min-height:84px}
+.aibox{padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.aibox .msg{margin-top:6px;color:var(--mute)}
+@media(max-width:980px){.rv{grid-template-columns:1fr}aside{max-height:none}#pages{height:70vh}}
+</style>
+<section class="view" id="v-review">
+  <h2>Plan review</h2>
+  <div class="rv">
+    <div>
+      <div class="tb" id="tb">
+        <button data-t="select" title="Select / move (V)">Select</button>
+        <button data-t="cloud" class="on" title="Revision cloud (C)">Cloud</button>
+        <button data-t="hl" title="Highlight (H)">Highlight</button>
+        <button data-t="callout" title="Leader callout: drag from target to text (L)">Callout</button>
+        <button data-t="text" title="Text note (T)">Text</button>
+        <span class="sp"></span>
+        <button id="zo" title="Zoom out">−</button><span class="z" id="zl">100%</span><button id="zi" title="Zoom in">+</button><button id="zf">Fit</button>
+        <button id="btnLoad">Open PDF</button>
+      </div>
+      <input type="file" id="file" accept="application/pdf" hidden>
+      <div id="pages"><div class="drop" id="drop"><b>Drop the plan set PDF here</b>or press Open PDF. Then drag on a sheet to cloud an error.</div></div>
+    </div>
+    <aside>
+      <div class="ah"><b id="annHead">Comments</b><div class="hint" id="pdfName">No PDF loaded</div></div>
+      <div class="aibox" id="aiBox"></div>
+      <div id="annList"></div>
+      <div class="ed" id="ed" hidden>
+        <div class="row">
+          <label><span>Severity</span><select id="eSev"><option value="major">Major</option><option value="minor">Minor</option><option value="note">Note</option></select></label>
+          <label><span>Status</span><select id="eSt"><option value="open">Open</option><option value="verify">To verify (AI)</option><option value="closed">Closed</option></select></label>
+        </div>
+        <label><span>Checklist item</span><select id="eChk"></select></label>
+        <label><span>Comment</span><textarea id="eCm" placeholder="What is wrong and what the code requires"></textarea></label>
+        <div class="row"><button id="eDel" class="red">Delete</button><button id="eDone" class="pri">Done</button></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--blue)}
+.card b{font:800 22px/1.15 'Host Grotesk',sans-serif;color:var(--blue)}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+#exMsg{margin-top:14px;font-weight:600}
+table.sum{border-collapse:collapse;width:100%;margin-top:14px;font-size:15px}
+table.sum th,table.sum td{border:1px solid var(--ink);padding:6px 8px;text-align:left;vertical-align:top}
+</style>
+<section class="view" id="v-export">
+  <h2>Export</h2>
+  <div class="ex">
+    <div class="card"><b>Marked-up PDF</b><p>Your sheets with every cloud, highlight and callout burned in, numbered, plus a comment summary sheet at the end.</p><button class="pri" id="xPdf">Download PDF</button></div>
+    <div class="card"><b>Checklist workbook</b><p>Excel file with the checklist (status and notes) and the comment log. Times New Roman, plain black grid.</p><button class="pri" id="xXls">Download .xlsx</button></div>
+    <div class="card"><b>Project backup</b><p>JSON of this project's checklist and comments. Import it on another computer or after clearing the browser.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="xJson">Download .json</button><button id="iJson">Import .json</button></div><input type="file" id="jfile" accept="application/json,.json" hidden></div>
+  </div>
+  <div id="exMsg" role="status"></div>
+  <h3>Open failed items</h3>
+  <div class="scroll"><table class="sum stack" id="sumT"></table></div>
+</section>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:50;padding:16px}
+.dlg.on{display:grid}
+.dlg>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px;width:min(520px,100%);display:grid;gap:10px}
+</style>
+<div class="dlg" id="dlg"><div>
+  <b id="dT">Add custom item</b>
+  <label><span>Section</span><select id="dSec"></select></label>
+  <label><span>Check</span><textarea id="dTx"></textarea></label>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button id="dX">Cancel</button><button class="pri" id="dOk">Add</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script>
+{
+/* ================= DATA ================= */
+const SCOPES=[["site","Site plan & grading"],["swm","Stormwater / drainage report"],["util","Utilities"],["ec","Erosion control / SWPPP"],["row","Work in right-of-way"],["fire","Fire access"],["ow","Septic / OWTS"],["resp","Resubmittal with comment responses"]];
+const FLAGS=[["stroad","Frontage on a state road"],["flood","In or near a FEMA flood zone"],["acre","Disturbance 1 acre or more"],["trees","Protected trees on site"]];
+const SECTIONS=[
+["G","General, cover & title block","*"],["X","Existing conditions & survey","site"],["S","Site plan","site"],["F","Fire access","fire"],["R","Grading","site"],["D","Stormwater & drainage","swm"],["U","Utilities","util"],["E","Erosion & sediment control","ec"],["W","Right-of-way","row"],["O","Septic / OWTS","ow"],["N","Notes & standard details","*"],["Q","Drafting quality","*"],["P","Submittal & responses","*"],["J","Jurisdiction requirements","*"],["L","Local requirements (researched)","*"]];
+// [id, text, lesson/why, extra condition]
+const ITEMS={
+G:[["G01","Address, parcel/APN and legal description are identical on the cover, every title block, the reports and the application forms.","Mismatched records get bounced at intake."],
+["G02","Sheet index matches the sheets actually in the set: numbers, titles, count and latest revision dates."],
+["G03","Sheet numbering and template follow the agency's current convention and template version.","San Diego DSD required migration to the current DS-3179 template and C01/C02 numbering."],
+["G04","Owner, applicant and client names agree across cover, title block and recorded documents.","Sky Ridge Farm had three different parties named in the record."],
+["G05","Site area is the same everywhere (cover, data table, survey, reports) in SF and AC with the same rounding.","Sky Ridge: 48.45 ac on the cover vs 87.9 ac in Exhibit B. Live Oak: 388,991 vs 388,777 SF."],
+["G06","Unit counts, building counts and floor areas match the architecture and every table.","Live Oak Colony: 96 units in the data table vs 192 units in the sewer application."],
+["G07","Zoning district, future land use and setbacks in the data table match the current zoning map and code."],
+["G08","Flood zone, FIRM panel number, effective date and BFE are shown and match FEMA MSC.","",f=>f.flood],
+["G09","Engineer of record, firm, licence state and seal/signature block are present; EOR is licensed in the project state.","City of Raleigh rejected the SCR until it was sealed by an NC-licensed PE."],
+["G11","DOTec project number, drawn/checked initials and EOR appear on every title block."],
+["G12","No 'preliminary', 'draft', 'conceptual' or 'not for construction' stamps anywhere in the set."],
+["G13","Vicinity map, north arrow, graphic scale and legend on every plan sheet; stated scale matches the plotted scale."],
+["G14","Revision block filled: revision number, date and a description that matches what actually changed."],
+["G15","Vertical and horizontal datums and the benchmark are stated and match the survey."]],
+X:[["X01","Survey is signed, dated and current; plan base was overlaid on the latest survey.","Fremont NE: site plan had to be re-overlaid on the updated survey."],
+["X02","Property lines, ROW lines, easements and setback lines are shown and labeled with widths and recording information."],
+["X03","Adjacent lots (lot/block/plat, owners) and structures within the required distance are shown.","Montgomery County required adjacent subdivisions and structures within 100'/300' (Tall Timbers sheet C-1.1)."],
+["X04","Existing trees with species and DBH, driplines, protected/heritage trees and protection fencing are shown; tree table complete.","Walnut Creek: no grading within driplines. Tampa: tree table and protection required.",f=>f.trees],
+["X05","Existing utilities shown with size, material and inverts, and the provider of each is named.","Tall Timbers: the electric line didn't reference Pepco the way water/sewer referenced WSSC."],
+["X06","Floodplain/floodway lines, wetlands, streams and stream-valley buffers are delineated."],
+["X07","Existing drainage patterns, offsite area draining onto the site and points of discharge are shown."],
+["X08","Soil series/HSG and geotech borings are located on the plan; SHWT stated at each pond."]],
+S:[["S01","Setbacks dimensioned from property lines to every structure and meet the zoning table."],
+["S02","Landscape buffers: widths, type, vegetated-only areas and required canopy/plantings/points; ponds, parking and walls don't encroach.","Mayo Drive (Tavares): buffer setbacks under new City requirements drove the layout."],
+["S03","Site data table complete and computed: lot area, building area, impervious, coverage/FAR, open space, parking required vs provided."],
+["S04","Pre vs post impervious area tabulated and matches the stormwater report.","City of Raleigh asked for total impervious area first."],
+["S05","Parking stall and aisle dimensions, ADA stalls (incl. van), accessible route and signage meet ADA and local code."],
+["S06","Drive-thru stacking, bypass lane and screening meet code.","Tavares flagged drive-thru buffer and screening as critical items."],
+["S07","Dumpster enclosure located with detail; refuse truck turning path shown."],
+["S08","Sidewalks, curb ramps, crosswalks and detectable warnings shown."],
+["S09","Sight-distance triangles at every driveway; nothing obstructs them."],
+["S10","Driveway width, radii, throat length and spacing per agency standard; pavement section matches what the agency agreed.","Flower Mound: 6-inch street pavement thickness agreed with the Town."],
+["S11","Fences and walls match the latest client decision (type, height, material).","Tavares: drive-thru wall removed; pond fence changed to aluminum."],
+["S12","Dimensions close, nothing overlaps, key dimensions tie to property lines."]],
+F:[["F01","Fire apparatus access road at least 20 ft clear and within 150 ft of all exterior walls (IFC 503.1.1) or an approved alternative."],
+["F02","Dead-end access over 150 ft has an approved turnaround (IFC Fig. D103.1) with dimensions shown.","Tall Timbers: 120-ft hammerhead added; it also counted against the forest-clearing cap."],
+["F03","Hydrant spacing/distance, FDC location, fire service line and backflow device coordinated with utility plan."],
+["F04","Access surface designed for apparatus load; grades within fire code limits."]],
+R:[["R01","Existing and proposed contours labeled; proposed grades tie into existing inside the property/LOD."],
+["R02","FFE shown for every building; meets BFE plus required freeboard and drains away."],
+["R03","Ground falls at least 6 in. in the first 10 ft away from foundations (IRC R401.3), or 2% on impervious."],
+["R04","Spot elevations at corners, high/low points, curbs and ADA route (≤5% running, ≤2% cross slope)."],
+["R05","Side slopes labeled and within limits (typically 3:1 maintained, flatter for ponds per local code)."],
+["R06","Swales: slope, section, lining and offset from property line shown; no runoff directed onto neighbors.","Tall Timbers and Sweeping Meadow: swale needed to keep runoff off the neighboring lot."],
+["R07","No grading inside protected-tree driplines or buffers.","",f=>f.trees],
+["R08","Limit of disturbance shown; disturbed area computed and identical on every sheet, report and permit form.","Tall Timbers: 18,445 SF quoted vs 19,731 SF on C-3.0, right at the 20,000 SF exemption cap."],
+["R09","Cut/fill quantities shown and consistent with the grading.","Sky Ridge: quantities checked against each zone's grading."],
+["R10","Study points (points of discharge) and drainage-area boundaries are on the grading plan.","Montgomery County DPS flagged missing study points."],
+["R11","Road/driveway longitudinal and cross slopes within the standard.","Rocky Glen: road slope limits."],
+["R12","Retaining walls: top/bottom elevations and heights shown; design-by-others noted."]],
+D:[["D01","Method matches the jurisdiction (Rational vs SCS TR-55/TR-20) and its area limits.","Largo FL: report converted from Rational to SCS/HydroCAD."],
+["D02","Design storms per local code, with rainfall depths/intensities from NOAA Atlas 14 for the site."],
+["D03","Post-development peak ≤ pre-development for every required storm at every study point.","Norcross QC: post flows exceeded pre."],
+["D04","Curve numbers / C values consistent between narrative, tables and model; HSG matches the soils report.","Norcross QC: conflicting curve numbers."],
+["D05","Time of concentration flow path and segments shown; minimum Tc justified."],
+["D06","Pond stage-storage verified (frustum/average end area), side slopes, and ≥1 ft freeboard above the 100-yr WSE.","Mayo Drive: frustum formula corrections."],
+["D07","Pond bottom separation from SHWT meets district/local criteria; a boring exists at every pond.","Live Oak: Pond 2 had no boring. Hutton Pl: water table check."],
+["D08","Outlet structure detail: orifice and weir sizes/elevations match the model; emergency overflow shown."],
+["D09","Dry wells/infiltration have capacity and an overflow device.","Norcross QC: dry well at 94% capacity with no overflow."],
+["D10","Water quality / treatment volume met (district treatment volume, nutrient loading, ESD, C.3 as applicable)."],
+["D11","Culverts and storm pipes: capacity, HW/D, tailwater and freeboard against downstream structures (FHWA HDS-5).","Frisco: 3×30\" RCP undersized vs the TxDOT box; redesigned to twin 6'×3' RCB for 1 ft freeboard."],
+["D12","Inlet spread/bypass, pipe cover, slopes and velocities within local limits."],
+["D13","Storm profiles: inverts, HGL and utility crossings match the plan view."],
+["D14","Drainage and SCM easements shown at the code width with maintenance access.","Raleigh required a 10-ft easement; Frisco's 25-ft width went to a variance."],
+["D15","O&M plan / maintenance agreement referenced for post-construction BMPs.","Walnut Creek: recorded O&M agreement under C.3."],
+["D16","Every number in the report (areas, volumes, elevations, pipe sizes) matches the plan sheets; calc note block on the sheets if required."],
+["D17","Report text is project-specific — no paragraphs left from another project.","Norcross QC: downstream analysis paragraph copied from another job."],
+["D18","Offsite drainage conveyed through the site safely; downstream analysis provided."],
+["D19","Report sealed by a PE licensed in the state, with HydroCAD output, maps and geotech in the appendices."]],
+U:[["U01","Water service and meter size/location; backflow device make and model correct and approved.","San Diego: RPBA corrected to Wilkins 975XL2."],
+["U02","Sanitary lateral size and slope meet local minimums; cleanouts at required spacing and bends."],
+["U03","Manholes with rim and invert elevations; connection to the main approved by the utility."],
+["U04","Water/sewer separation 10 ft horizontal and 18 in. vertical, or approved mitigation shown."],
+["U05","Storm, sewer and water crossings checked in profile; no conflicts."],
+["U06","Existing services to abandon or kill are noted per utility requirements.","San Diego: kill existing 1\" service and meter."],
+["U07","Fire line separate from domestic where required; DDCV/FDC detail included."],
+["U08","Electric, gas and telecom services shown with provider named."],
+["U09","Required utility permits identified (state sewer extension, health department, availability letters)."],
+["U10","Grease interceptor or oil/water separator where the use requires it (kitchen, fuel station)."]],
+E:[["E01","Disturbed area vs the state construction general permit threshold; NOI/SWPPP requirement noted.","",f=>true],
+["E02","Perimeter sediment control on every downslope edge; inlet protection on all inlets."],
+["E03","Stabilized construction entrance at each access point."],
+["E04","Concrete washout, stockpiles, staging and sanitary facilities located."],
+["E05","Construction sequence and phasing with temporary and permanent stabilization timelines."],
+["E06","Sediment basin/trap sized where the drainage area requires it."],
+["E07","Erosion control details are agency standard details; inspection and maintenance notes included."]],
+W:[["W01","ROW limits, street classification and existing curb, sidewalk and pavement shown."],
+["W02","Street excavation and pavement restoration table and limits per agency standard.","San Diego: Street Excavation Table corrections."],
+["W03","Traffic control / MOT note or plan referencing MUTCD and the agency standard."],
+["W04","Driveway/access permit agency identified (city, county or state DOT).","FDOT on SR 51 and SR 200; MCDOT at Tall Timbers."],
+["W05","Traffic study requirement checked against ITE trip generation and local thresholds.","Denton: ITE study and transportation response letter."]],
+O:[["O01","Design flow from bedrooms/occupancy per state and county code; tank size per code.","Rocky Glen: 6 bedrooms → 1,500-gal tank."],
+["O02","Dispersal type follows the approved direction; percolation/soil test data shown.","Sky Ridge: seepage pits only, per the senior engineer."],
+["O03","Setbacks to wells, property lines, structures, watercourses and slopes are met and dimensioned."],
+["O04","Reserve/expansion area shown."],
+["O05","Combined property flow stays under the county cap.","Sky Ridge: kept under the 3,500 GPD County cap."]],
+N:[["N01","Every standard detail is the agency's official detail (city, county or state DOT PDF), not a self-drawn detail."],
+["N02","Every detail callout points to the right sheet and detail number."],
+["N03","General notes cite the correct jurisdiction (city vs county) and current code/manual editions.","Live Oak: the City's LDRs govern, not unincorporated Suwannee County."],
+["N04","No notes left over from another project or jurisdiction."],
+["N05","811 / one-call notice and utility locate note included."],
+["N06","Material specs (pipe class, pavement, concrete strength) are the same in notes, details and profiles."]],
+Q:[["Q01","Callouts are multileaders, neatly ordered, with no crossing leaders."],
+["Q02","Tables are native tables in Times New Roman with a plain black grid and no fills."],
+["Q03","Text is Times New Roman, readable at plot scale, not overlapping linework or hatches."],
+["Q04","Existing vs proposed linework clearly different in lineweight/linetype on the plotted PDF."],
+["Q05","No missing xrefs, images or proxy text in the PDF."],
+["Q06","All sheets at the correct size and orientation; PDF text is searchable."]],
+P:[["P01","Every reviewer comment has a point-by-point response citing the governing code section and the sheet where it's addressed.","",f=>f.s.resp],
+["P02","The drawings themselves were revised — not only answered in the letter.","Tall Timbers: reviewers required drawing revisions, not written replies.",f=>f.s.resp],
+["P03","Any client suggestion adopted was checked against code, geometry, cost and schedule first; 'approved elsewhere' is not a basis."],
+["P04","The EOR's/senior's chosen design system is unchanged unless they approved the change."],
+["P05","Reports, calcs and application forms are attached and match the set."],
+["P06","Fees, O&M agreements and documents to record are listed for the client."],
+["P07","Final pass: the same numbers appear on every sheet (areas, FFE, pipe sizes, elevations)."]]
+};
+
+/* ---------- jurisdictions ---------- */
+const STATES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+const CITYCOUNTY={"tampa":"Hillsborough","largo":"Pinellas","clearwater":"Pinellas","st. petersburg":"Pinellas","ocala":"Marion","tavares":"Lake","davenport":"Polk","lakeland":"Polk","live oak":"Suwannee","orlando":"Orange","sanford":"Seminole","brooksville":"Hernando","inverness":"Citrus","jacksonville":"Duval","miami":"Miami-Dade","fort lauderdale":"Broward","raleigh":"Wake","frisco":"Collin","denton":"Denton","prosper":"Collin","flower mound":"Denton","dallas":"Dallas","balch springs":"Dallas","walnut creek":"Contra Costa","san diego":"San Diego","jamul":"San Diego","perris":"Riverside","ballwin":"St. Louis","manchester":"St. Louis","defiance":"St. Charles","st. charles":"St. Charles","olney":"Montgomery","fremont":"Dodge","council bluffs":"Pottawattamie","east hartford":"Hartford","norcross":"Gwinnett","orting":"Pierce","wartburg":"Morgan","winston-salem":"Forsyth","spicewood":"Burnet"};
+const WMD={SWFWMD:"Hillsborough Pinellas Pasco Hernando Citrus Sumter Manatee Sarasota Hardee DeSoto Charlotte* Polk* Levy* Marion* Highlands* Lake*",SJRWMD:"Seminole Volusia Brevard Duval St. Johns Clay Nassau Flagler Putnam Indian River Baker Orange* Lake* Marion* Alachua* Osceola* Okeechobee*",SRWMD:"Suwannee Columbia Hamilton Madison Lafayette Dixie Gilchrist Taylor Union Bradford* Levy* Alachua* Jefferson*",SFWMD:"Miami-Dade Broward Palm Beach Lee Collier Martin St. Lucie Monroe Hendry Glades Osceola* Orange* Okeechobee* Highlands* Charlotte* Polk*",NWFWMD:"Escambia Santa Rosa Okaloosa Walton Holmes Washington Bay Jackson Calhoun Gulf Gadsden Liberty Franklin Leon Wakulla Jefferson*"};
+function fwmd(c){c=(c||"").toLowerCase().replace(/ county$/,"");if(!c)return[];const r=[];for(const[k,v]of Object.entries(WMD)){const t=v.split(/ (?=[A-Z])/).map(x=>x.trim());for(const n of t){if(n.replace("*","").toLowerCase()===c)r.push(k+(n.endsWith("*")?" (county is split — confirm boundary)":""))}}return r}
+// each rule: [id, text, why]
+function jurItems(c){
+  const st=c.state,ci=(c.city||"").toLowerCase(),co=(c.county||"").toLowerCase().replace(/ county$/,""),f=c.flags,out=[];
+  const add=(id,t,w)=>out.push([id,t,w||"",null,1]);
+  // every state
+  add("J00",`Confirm the reviewing agency: incorporated ${c.city||"city"} vs unincorporated ${c.county||"county"} — the right code, standards and detail sheets depend on it.`,"Live Oak Colony was reviewed by the City, not the County.");
+  if(f.acre)add("J01",`${STATES[st]||"State"} construction stormwater general permit coverage (NOI, SWPPP) for disturbance ≥ 1 acre.`);
+  if(f.stroad)add("J02",`State DOT driveway/access and drainage connection permits for the state-road frontage; use the DOT's own standard details in the ROW.`);
+  add("J03",`Detail sheets: download the current ${c.city||c.county||"agency"} standard details (PDF) and use only those.`);
+  if(st==="FL"){const w=fwmd(c.county||CITYCOUNTY[ci]);
+    add("J10",`Water management district: ${w.length?w.join(", "):"enter the county to identify it"} — ERP permit and the district's Applicant's Handbook criteria (treatment volume, pond SHWT separation, recovery time).`,"Mayo Drive (SJRWMD) treatment volume; Hutton Pl and Largo (SWFWMD); Live Oak (SRWMD).");
+    add("J11","Check applicability of FDEP's updated statewide stormwater rule (Ch. 62-330, 2024) — nutrient load reduction shown with BMPTrains or equivalent.","Hutton Pl BMPTrains nutrient analysis.");
+    if(f.acre)add("J12","FDEP NPDES construction generic permit (Rule 62-621.300(4)) — NOI and SWPPP.");
+    if(c.s.util)add("J13","FDEP Form 62-604.300(3)(a) for any sewer collection/transmission extension; utility (city/county) acceptance letter.","Marion Oaks Church and Live Oak Colony sewer extensions.");
+    if(f.stroad)add("J14","FDOT driveway connection and drainage connection permits; FDOT Standard Plans (Index) for work in state ROW.","Beacon Air & Heat (SR 200) and Live Oak (SR 51) went through FDOT review.");
+    if(ci==="tampa")add("J15","City of Tampa: tree table with protection details, zoning data table and transparency calculations on the site plan.","Powhatan Ave site plan update.");
+    if(ci==="tavares")add("J16","City of Tavares: buffer setbacks and drive-thru screening per the current LDRs.","Mayo Drive.");}
+  if(st==="TX"){
+    if(f.acre)add("J20","TCEQ Construction General Permit TXR150000 — SWPPP; NOI for large sites, site notice for small sites.");
+    add("J21","Check whether the city uses the NCTCOG iSWM manual or its own drainage criteria manual, and use its design storms and freeboard.");
+    if(ci==="frisco")add("J22","Frisco: culverts and channels need ≥1 ft freeboard at the 100-yr flow; drainage easement widths per Engineering Standards (variance under Sec. 1.05 if reduced).","Red Oak Circle review comments.");
+    if(ci==="denton")add("J23","Denton: Transportation Criteria Manual — TIA/ITE trip generation and response letter to transportation review.","N Trinity Rd (PAC25-0039).");
+    if(ci==="prosper")add("J24","Town of Prosper: current Engineering Design Standards and standard details; respond to every prior Town comment on the revised sheets.","Coleman St golf simulator.");
+    if(ci==="flower mound")add("J25","Flower Mound: street pavement thickness as agreed with the Town (6 in. concrete) and core results documented.","Harris Rd.");
+    if(f.stroad)add("J26","TxDOT Access Management Manual and driveway permit; TxDOT standard sheets in the ROW.");}
+  if(st==="CA"){
+    if(f.acre)add("J30","State Water Board Construction General Permit — WDID, SWPPP by a QSD.");
+    if(co==="contra costa"||/walnut creek|concord|martinez|pleasant hill|lafayette|danville/.test(ci))add("J31","Contra Costa C.3: post-construction stormwater controls, O&M plan and recorded agreement (CCCWP C.3 Guidebook).","Walnut Creek C.3 comments.");
+    if(co==="riverside"||/perris|riverside|moreno valley|corona/.test(ci))add("J32","Riverside County WQMP applicability (Santa Ana Region MS4); confirm city vs county zoning designations.","Rocky Glen Perris.");
+    if(co==="san diego"||/san diego|jamul|chula vista|escondido/.test(ci))add("J33",ci==="san diego"?"City of San Diego DSD: current DS-3179 template, Street Excavation Table, DS-560 stormwater form, itemized 'Applicant Responses to Issues'.":"San Diego County Grading Ordinance (Ch. 87) — minor vs major grading permit, exemptions, quantities; County BMP Design Manual.","Streamview Dr and Sky Ridge Farm.");
+    if(c.s.ow)add("J34","County OWTS / LAMP requirements: percolation testing, dispersal type, setbacks and flow caps.","Sky Ridge (San Diego County) and Rocky Glen (Riverside County DEH).");}
+  if(st==="NC"){add("J40","NCDEQ: E&SC plan approval for ≥1 acre and NCG01 construction stormwater permit.");
+    if(ci==="raleigh")add("J41","Raleigh UDO 9.2.2 — non-residential sites over ½ acre comply with 9.2.2.B–H (not the 9.2.2.A exemption); SCR sealed by an NC PE; Stormwater Design Manual Ch. 3, 5, 6.","Pleasant Valley Rd reviews v1–v3.");
+    if(ci==="winston-salem")add("J42","Winston-Salem/Forsyth County UDO — curb and gutter and stormwater requirements; submit via the City portal.","Walnut Circle Holdings.");}
+  if(st==="MD"){add("J50","MDE: ESD to the MEP, county SWM concept → site development → final approvals.");
+    if(co==="montgomery"||/olney|rockville|bethesda|silver spring|gaithersburg|potomac/.test(ci))add("J51","Montgomery County: Forest Conservation (Ch. 22A) exemption limits vs LOD, study points on the grading plan, MCDOT access permit, WSSC, MCFRS fire access.","Tall Timbers review comments.");}
+  if(st==="MO"){add("J60","MoDNR land disturbance permit for ≥1 acre.");
+    if(co==="st. louis"||/st\.? louis|ballwin|manchester|chesterfield|kirkwood/.test(ci))add("J61","MSD (Metropolitan St. Louis Sewer District) rules and standard details for sanitary and stormwater.","Barrett Station Rd and Manchester Rd.");
+    if(co==="st. charles"||/st\.? charles|defiance|o'fallon|wentzville/.test(ci))add("J62","St. Charles County design criteria and standard details (check city vs county jurisdiction).");
+    if(f.stroad)add("J63","MoDOT access/utility permits and Engineering Policy Guide for state-route frontage.","State Hwy MO-94, Defiance.");}
+  if(st==="NE")add("J70","NDEE Construction Stormwater (CSW) general permit for ≥1 acre; city/county drainage criteria (Fremont/Dodge County).","4240 Broad St Fremont.");
+  if(st==="IA"){add("J75","Iowa DNR NPDES General Permit No. 2 for construction; Iowa SUDAS specifications where adopted.");
+    if(ci==="council bluffs")add("J76","Council Bluffs Code Ch. 6.20 — stormwater concept plan and sealed final plan.","27th Ave self-storage.");}
+  if(st==="CT")add("J80","CT DEEP Construction Stormwater General Permit; 2024 CT Stormwater Quality Manual; respond only to civil-scope Town comments.","Westbrook St East Hartford.");
+  if(st==="GA")add("J85","Georgia NPDES GAR100001/2/3; plans by a GSWCC Level II certified design professional; Georgia Stormwater Management Manual.","Norcross cottage QC.");
+  if(st==="WA")add("J90","Ecology Construction Stormwater General Permit; county stormwater manual (e.g. Pierce County) and fire access road standards.","Priessman Orting emergency access.");
+  if(st==="TN")add("J95","TDEC Construction General Permit; check whether open ditch conveyance is acceptable to the city/county.","Enrichment FCU Wartburg.");
+  return out;
+}
+function links(c){
+  const place=[c.city,c.county&&c.county+" County",STATES[c.state]].filter(Boolean).join(" "),g=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
+  return[["Code of ordinances",g(`${place} code of ordinances municode`)],["Engineering design standards",g(`${place} engineering design standards manual`)],["Standard details PDF",g(`${place} standard details pdf`)],["Stormwater manual",g(`${place} stormwater design manual`)],["FEMA flood map","https://msc.fema.gov/portal/search"],["NOAA Atlas 14","https://hdsc.nws.noaa.gov/pfds/"],["Web Soil Survey","https://websoilsurvey.nrcs.usda.gov/app/"],["County GIS / parcel",g(`${c.county||c.city} County ${STATES[c.state]||""} GIS parcel viewer`)]];
+}
+
+/* ================= STATE ================= */
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const blank=()=>({addr:"",city:"",county:"",state:"",projNo:"",projName:"",reviewer:"Hasan Sweilam",s:{site:1,swm:1,util:1,ec:1,fire:0,row:0,ow:0,resp:0},f:{stroad:0,flood:0,acre:0,trees:0},st:{},nt:{},custom:[],ann:[],req:[],pdf:"",seq:0});
+let P=blank(),key="";
+function pkey(){return (P.addr||"untitled").toLowerCase().replace(/\W+/g,"-").slice(0,80)}
+function save(){key=pkey();LS.set("pqc:"+key,P);const idx=LS.get("pqc:index")||[];if(!idx.includes(key)){idx.unshift(key);LS.set("pqc:index",idx.slice(0,30))}LS.set("pqc:last",key);renderSaved()}
+function load(k){const d=LS.get("pqc:"+k);if(d){P=Object.assign(blank(),d);key=k;fillProject();renderAll()}}
+
+/* ================= PROJECT VIEW ================= */
+$("state").innerHTML='<option value="">—</option>'+Object.entries(STATES).map(([k,v])=>`<option value="${k}">${k} — ${v}</option>`).join("");
+$("scopes").innerHTML=SCOPES.map(([k,t])=>`<label class="chip"><input type="checkbox" data-s="${k}">${t}</label>`).join("");
+$("flags").innerHTML=FLAGS.map(([k,t])=>`<label class="chip"><input type="checkbox" data-f="${k}">${t}</label>`).join("");
+function parseAddr(a){
+  const r={};const z=a.match(/\b(\d{5})(-\d{4})?\b\s*$/);let s=a.replace(/,?\s*(USA|United States)\s*$/i,"").trim();
+  const parts=s.split(",").map(x=>x.trim()).filter(Boolean);
+  let st="";const last=parts[parts.length-1]||"";
+  const m=last.match(/^([A-Za-z .]+?)\s*(\d{5}(-\d{4})?)?$/);
+  if(m){const t=m[1].trim();if(STATES[t.toUpperCase()])st=t.toUpperCase();else{const e=Object.entries(STATES).find(([k,v])=>v.toLowerCase()===t.toLowerCase());if(e)st=e[0]}}
+  if(st){r.state=st;if(parts.length>=3)r.city=parts[parts.length-2]}
+  if(r.city){r.county=CITYCOUNTY[r.city.toLowerCase()]||""}
+  return r}
+function fillProject(){for(const k of["addr","city","county","state","projNo","projName","reviewer"])$(k).value=P[k]||"";
+  document.querySelectorAll("[data-s]").forEach(e=>{if(e.type==="checkbox")e.checked=!!P.s[e.dataset.s]});
+  document.querySelectorAll("[data-f]").forEach(e=>e.checked=!!P.f[e.dataset.f]);renderJur()}
+function readProject(){for(const k of["addr","city","county","state","projNo","projName","reviewer"])P[k]=$(k).value.trim();P.state=P.state.toUpperCase();
+  document.querySelectorAll("input[data-s]").forEach(e=>P.s[e.dataset.s]=e.checked?1:0);
+  document.querySelectorAll("input[data-f]").forEach(e=>P.f[e.dataset.f]=e.checked?1:0)}
+$("btnParse").onclick=()=>{const a=$("addr").value.trim();if(!a)return;const r=parseAddr(a);
+  const same=pkey()===a.toLowerCase().replace(/\W+/g,"-").slice(0,80);
+  const ex=LS.get("pqc:"+a.toLowerCase().replace(/\W+/g,"-").slice(0,80));
+  if(ex&&!same){P=Object.assign(blank(),ex);fillProject();renderAll();go("checklist");return}
+  if(!same){const keepR=P.reviewer;P=blank();P.reviewer=keepR}
+  P.addr=a;Object.assign(P,{city:r.city||P.city,state:r.state||P.state,county:r.county||P.county});fillProject();readProject();save();renderAll();go("checklist")};
+$("v-project").addEventListener("change",()=>{readProject();save();renderAll()});
+$("addr").addEventListener("keydown",e=>{if(e.key==="Enter")$("btnParse").click()});
+function ctx(){return{state:P.state,city:P.city,county:P.county,f:P.f,s:P.s,flags:P.f}}
+function renderJur(){
+  if(!P.state){$("jurBox").innerHTML='<div class="jur hint">Enter the address and press Build checklist — state, city and county are read from it. Check the fields above and fix anything it misread.</div>';return}
+  const c=ctx(),w=P.state==="FL"?fwmd(P.county||CITYCOUNTY[(P.city||"").toLowerCase()]):[];
+  $("jurBox").innerHTML=`<div class="jur"><b>${esc([P.city,P.county&&P.county+" County",STATES[P.state]].filter(Boolean).join(", "))}</b>${w.length?" · "+esc(w.join(", ")):""}<div class="links">${links(c).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div></div>`}
+function renderSaved(){const idx=LS.get("pqc:index")||[];$("saved").innerHTML=idx.length?idx.map(k=>`<a href="#project" data-k="${esc(k)}">${esc((LS.get("pqc:"+k)||{}).addr||k)}</a>`).join(" · "):"none yet"}
+$("saved").onclick=e=>{const k=e.target.dataset.k;if(k){e.preventDefault();load(k)}};
+
+/* ================= CHECKLIST ================= */
+function items(){
+  const f=Object.assign({s:P.s},P.f),out=[];
+  for(const[sec,name,scope]of SECTIONS){
+    let list=[];
+    if(sec==="J")list=P.state?jurItems(ctx()):[];
+    else if(sec==="L")list=(P.req||[]).map(r=>[r.id,r.req,r.topic||"",null,1,1,r]);
+    else if(scope==="*"||P.s[scope]||(sec==="E"&&P.f.acre))list=ITEMS[sec].filter(i=>!i[3]||i[3](f));
+    list=list.concat(P.custom.filter(c=>c[0][0]===sec).map(c=>[c[0],c[1],"Custom item",null,0,1]));
+    if(list.length)out.push([sec,name,list])}
+  return out}
+function allItems(){return items().flatMap(([s,n,l])=>l.map(i=>{const r=i[6];return{id:i[0],text:i[1]+(r&&r.bar?" — required: "+r.bar:""),why:r?[r.cite,r.src,r.url].filter(Boolean).join(" | "):i[2],sec:n,j:i[4],c:i[5]}}))}
+function renderChecklist(){
+  const secs=items(),q=$("q").value.toLowerCase(),fl=$("filt").value;let tot=0,p=0,fa=0,na=0;
+  secs.forEach(([,,l])=>l.forEach(i=>{tot++;const s=P.st[i[0]];if(s==="pass")p++;else if(s==="fail")fa++;else if(s==="na")na++}));
+  $("prog").innerHTML=`<div><b>${tot}</b>items</div><div class="p"><b>${p}</b>pass</div><div class="f"><b>${fa}</b>fail</div><div><b>${tot-p-fa-na}</b>to check</div>`;
+  $("bar").innerHTML=tot?`<i style="width:${p/tot*100}%;background:var(--ok)"></i><i style="width:${fa/tot*100}%;background:var(--red)"></i><i style="width:${na/tot*100}%;background:var(--na)"></i>`:"";
+  $("nFail").textContent=fa;$("clTitle").textContent=P.addr?"Checklist — "+P.addr:"Checklist";
+  if(!P.addr){$("cl").innerHTML='<p class="hint">Start on the Project tab: enter the address so the checklist picks up the jurisdiction.</p>';return}
+  $("cl").innerHTML=secs.map(([sec,name,l])=>{
+    const vis=l.filter(i=>{const s=P.st[i[0]]||"";if(q&&!(i[0]+" "+i[1]+" "+(i[2]||"")).toLowerCase().includes(q))return false;if(fl==="open"&&s)return false;if(fl==="fail"&&s!=="fail")return false;if(fl==="j"&&sec!=="J")return false;return true});
+    if(!vis.length)return"";const done=l.filter(i=>P.st[i[0]]).length;
+    return`<div class="sec"><h3>${esc(name)}<small>${done}/${l.length}</small></h3>${vis.map(i=>{const s=P.st[i[0]]||"",n=P.nt[i[0]]||"",cnt=P.ann.filter(a=>a.chk===i[0]).length;
+      return`<div class="it ${s}${n?" hasnote":""}" data-id="${esc(i[0])}"><div class="id">${esc(i[0])}</div><div><div class="tx">${esc(i[1])}</div>${i[6]?`${i[6].bar?`<div class="bar">${esc(i[6].bar)}</div>`:""}<div class="src hint">${esc([i[6].topic,i[6].cite,i[6].conf&&i[6].conf+" confidence"].filter(Boolean).join(" · "))}${/^https:\/\//.test(i[6].url||"")?` · <a href="${esc(i[6].url)}" target="_blank" rel="noopener">${esc(i[6].src||"Source")} ↗</a>`:i[6].src?" · "+esc(i[6].src):""}</div>`:i[2]?`<div class="why${i[4]?" j":""}">${esc(i[2])}</div>`:""}<textarea data-n="${esc(i[0])}" placeholder="Note: sheet, what's wrong, code reference">${esc(n)}</textarea><div class="acts">${s==="fail"?`<button data-mk="${esc(i[0])}">Mark on plans</button>`:""}${cnt?`<span class="hint">${cnt} markup${cnt>1?"s":""}</span>`:""}${i[5]?`<button data-rm="${esc(i[0])}">Remove</button>`:""}</div></div><div class="st">${["pass","fail","na"].map(x=>`<button data-s="${x}" class="${s===x?"on":""}" aria-pressed="${s===x}">${x==="na"?"N/A":x[0].toUpperCase()+x.slice(1)}</button>`).join("")}</div></div>`}).join("")}</div>`}).join("")||'<p class="hint">Nothing matches.</p>'}
+$("cl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const it=b.closest(".it"),id=it&&it.dataset.id;
+  if(b.dataset.s&&id){P.st[id]=P.st[id]===b.dataset.s?"":b.dataset.s;save();renderChecklist();renderExport();if(P.st[id]==="fail")setTimeout(()=>{const t=document.querySelector(`textarea[data-n="${CSS.escape(id)}"]`);t&&t.focus()},0)}
+  else if(b.dataset.mk){pendingChk=b.dataset.mk;go("review");toast("Drag a cloud on the sheet for "+b.dataset.mk)}
+  else if(b.dataset.rm){P.custom=P.custom.filter(c=>c[0]!==b.dataset.rm);P.req=(P.req||[]).filter(r=>r.id!==b.dataset.rm);save();renderChecklist();renderRS()}});
+$("cl").addEventListener("input",e=>{const n=e.target.dataset.n;if(n){P.nt[n]=e.target.value;save()}});
+$("q").oninput=renderChecklist;$("filt").onchange=renderChecklist;
+$("dSec").innerHTML=SECTIONS.map(([s,n])=>`<option value="${s}">${n}</option>`).join("");
+$("btnAddItem").onclick=()=>{$("dTx").value="";$("dlg").classList.add("on");$("dTx").focus()};
+$("dX").onclick=()=>$("dlg").classList.remove("on");
+$("dOk").onclick=()=>{const t=$("dTx").value.trim(),s=$("dSec").value;if(!t)return;let n=1;while(P.custom.some(c=>c[0]===s+"C"+n))n++;P.custom.push([s+"C"+n,t]);save();$("dlg").classList.remove("on");renderChecklist()};
+
+/* ================= PLAN REVIEW ================= */
+const pdfjs=window.pdfjsLib;let doc=null,bytes=null,pages=[],zoom=1,fitZ=1,tool="cloud",sel=null,pendingChk="";
+const NS="http://www.w3.org/2000/svg";
+function cloudPts(x0,y0,x1,y1){const L=Math.min(x0,x1),T=Math.min(y0,y1),R=Math.max(x0,x1),B=Math.max(y0,y1),w=R-L,h=B-T,arc=Math.max(6,Math.min(w,h,2000)/6,Math.max(w,h)/40);
+  const corners=[[L,T],[R,T],[R,B],[L,B],[L,T]],pts=[],cx=(L+R)/2,cy=(T+B)/2;
+  for(let s=0;s<4;s++){const[a,b]=[corners[s],corners[s+1]],len=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(len/arc));
+    for(let i=0;i<n;i++){const p=[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n],q=[a[0]+(b[0]-a[0])*(i+1)/n,a[1]+(b[1]-a[1])*(i+1)/n],m=[(p[0]+q[0])/2,(p[1]+q[1])/2],r=Math.hypot(q[0]-p[0],q[1]-p[1])/2;
+      let nx=-(q[1]-p[1]),ny=q[0]-p[0];const nl=Math.hypot(nx,ny)||1;nx/=nl;ny/=nl;if((m[0]-cx)*nx+(m[1]-cy)*ny<0){nx=-nx;ny=-ny}
+      const ux=(q[0]-p[0])/(2*r),uy=(q[1]-p[1])/(2*r);
+      for(let k=0;k<=8;k++){const t=Math.PI*k/8,c=-Math.cos(t),sn=Math.sin(t);pts.push([m[0]+ux*r*c+nx*r*sn,m[1]+uy*r*c+ny*r*sn])}}}
+  return pts}
+function annBox(a){if(a.type==="callout")return[Math.min(a.ax,a.tx),Math.min(a.ay,a.ty),Math.max(a.ax,a.tx),Math.max(a.ay,a.ty)];if(a.type==="text")return[a.tx,a.ty-14,a.tx+120,a.ty];return[Math.min(a.x0,a.x1),Math.min(a.y0,a.y1),Math.max(a.x0,a.x1),Math.max(a.y0,a.y1)]}
+function wrapTxt(t,n){const w=String(t||"").split(/\s+/),o=[];let l="";for(const x of w){if((l+" "+x).trim().length>n){if(l)o.push(l);l=x}else l=(l+" "+x).trim()}if(l)o.push(l);return o.length?o:[""]}
+function fs(pg){return Math.max(9,Math.min(pg.w,pg.h)/80)}
+function drawAnns(pg){const svg=pg.svg;while(svg.firstChild)svg.removeChild(svg.firstChild);const f=fs(pg),sw=Math.max(1.2,f/6);
+  for(const a of P.ann.filter(a=>a.page===pg.i)){const g=document.createElementNS(NS,"g");g.dataset.id=a.id;g.style.cursor=tool==="select"?"move":"crosshair";const isSel=sel===a.id,col="#e4002b";
+    if(a.type==="cloud"){const p=cloudPts(a.x0,a.y0,a.x1,a.y1);g.innerHTML=`<path d="M${p.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join(" L")}Z" fill="${isSel?"rgba(228,0,43,.08)":"rgba(0,0,0,0)"}" stroke="${col}" stroke-width="${sw*(isSel?1.8:1)}"/>`;
+      const L=Math.min(a.x0,a.x1),T=Math.min(a.y0,a.y1),r=f*.9;g.innerHTML+=`<path d="M${L-r} ${T-r*1.6} l${r} ${-r*1.7} l${r} ${r*1.7}z" fill="#fff" stroke="${col}" stroke-width="${sw}"/><text x="${L}" y="${T-r*1.85}" text-anchor="middle" font-family="Times New Roman,serif" font-weight="700" font-size="${f}" fill="${col}">${a.n}</text>`}
+    else if(a.type==="hl"){g.innerHTML=`<rect x="${Math.min(a.x0,a.x1)}" y="${Math.min(a.y0,a.y1)}" width="${Math.abs(a.x1-a.x0)}" height="${Math.abs(a.y1-a.y0)}" fill="rgba(255,225,0,.38)" stroke="${isSel?col:"none"}" stroke-width="${sw}"/>`}
+    else{const lines=wrapTxt(a.cm||"(comment)",36),lh=f*1.2,tw=Math.max(...lines.map(l=>l.length))*f*.5+f,th=lines.length*lh+f*.5;
+      const left=a.type==="callout"&&a.tx<a.ax,bx=left?a.tx-tw:a.tx,by=a.ty-th/2;
+      if(a.type==="callout"){const ang=Math.atan2(a.ay-a.ty,a.ax-(left?bx+tw:bx)),ah=f*.9,sx=left?bx+tw:bx;
+        g.innerHTML=`<line x1="${sx}" y1="${a.ty}" x2="${a.ax}" y2="${a.ay}" stroke="${col}" stroke-width="${sw}"/><path d="M${a.ax} ${a.ay} L${a.ax-ah*Math.cos(ang-.4)} ${a.ay-ah*Math.sin(ang-.4)} L${a.ax-ah*Math.cos(ang+.4)} ${a.ay-ah*Math.sin(ang+.4)}Z" fill="${col}"/>`}
+      g.innerHTML+=`<rect x="${bx}" y="${by}" width="${tw}" height="${th}" fill="#fff" stroke="${col}" stroke-width="${sw*(isSel?1.8:1)}"/>`+lines.map((l,k)=>`<text x="${bx+f*.5}" y="${by+lh*(k+1)}" font-family="Times New Roman,serif" font-size="${f}" fill="${col}">${esc(l)}</text>`).join("")+`<text x="${bx}" y="${by-f*.3}" font-family="Times New Roman,serif" font-weight="700" font-size="${f*.85}" fill="${col}">${a.n}</text>`}
+    svg.appendChild(g)}}
+function layout(){if(!pages.length)return;const W=$("pages").clientWidth-36;fitZ=W/Math.max(...pages.map(p=>p.w));
+  for(const pg of pages){const z=fitZ*zoom;pg.el.style.width=pg.w*z+"px";pg.el.style.height=pg.h*z+"px";pg.rz=0}
+  $("zl").textContent=Math.round(zoom*100)+"%";io&&pages.forEach(p=>{io.unobserve(p.el);io.observe(p.el)})}
+let io=null;
+async function renderPage(pg){const z=fitZ*zoom,dpr=Math.min(3,(window.devicePixelRatio||1)*1.6);if(pg.rz===z||pg.busy)return;pg.busy=1;
+  try{let sc=z*dpr;const maxPx=24e6;if(pg.w*pg.h*sc*sc>maxPx)sc=Math.sqrt(maxPx/(pg.w*pg.h));const vp=pg.p.getViewport({scale:sc});const c=pg.cv;c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+    await pg.p.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;pg.rz=z}catch(e){console.warn(e)}pg.busy=0;if(pg.rz!==fitZ*zoom&&pg.vis)renderPage(pg)}
+async function openPdf(file){
+  if(!pdfjs){toast("The PDF viewer library didn't load. Check your connection and reload.");return}
+  bytes=new Uint8Array(await file.arrayBuffer());$("pdfName").textContent="Loading "+file.name+"…";
+  try{doc=await pdfjs.getDocument({data:bytes.slice(0)}).promise}catch(e){$("pdfName").textContent="Couldn't open that PDF.";return}
+  if(P.pdf&&P.pdf!==file.name&&P.ann.length){toast("Different PDF than last time — existing markups are kept; check they line up.")}
+  P.pdf=file.name;save();const box=$("pages");box.innerHTML="";pages=[];
+  io=new IntersectionObserver(es=>es.forEach(en=>{const pg=pages[+en.target.dataset.i];pg.vis=en.isIntersecting;if(en.isIntersecting)renderPage(pg)}),{root:box,rootMargin:"400px"});
+  for(let i=0;i<doc.numPages;i++){const p=await doc.getPage(i+1),vp=p.getViewport({scale:1}),el=document.createElement("div");el.className="pg";el.dataset.i=i;
+    const cv=document.createElement("canvas"),svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox",`0 0 ${vp.width} ${vp.height}`);svg.setAttribute("preserveAspectRatio","none");
+    const lb=document.createElement("div");lb.className="lbl";lb.textContent="Sheet "+(i+1)+" of "+doc.numPages;el.append(lb,cv,svg);box.appendChild(el);
+    const pg={i,p,vp,w:vp.width,h:vp.height,el,cv,svg,rz:0};pages.push(pg);bindPage(pg);drawAnns(pg)}
+  $("pdfName").textContent=file.name+" · "+doc.numPages+" sheets";layout();renderList();renderAI()}
+function svgPt(pg,e){const r=pg.svg.getBoundingClientRect();return[(e.clientX-r.left)/r.width*pg.w,(e.clientY-r.top)/r.height*pg.h]}
+function bindPage(pg){let st=null,prev=null,mv=null;
+  pg.svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;const pt=svgPt(pg,e),gid=e.target.closest("g")?.dataset.id;
+    if(tool==="select"){if(gid){selectAnn(gid);const a=P.ann.find(a=>a.id===gid);mv={a,pt,orig:JSON.parse(JSON.stringify(a))};pg.svg.setPointerCapture(e.pointerId)}else selectAnn(null);return}
+    if(tool==="text"){addAnn({type:"text",page:pg.i,tx:pt[0],ty:pt[1]});return}
+    st=pt;pg.svg.setPointerCapture(e.pointerId);prev=document.createElementNS(NS,tool==="callout"?"line":"rect");prev.setAttribute("fill","rgba(228,0,43,.06)");prev.setAttribute("stroke","#e4002b");prev.setAttribute("stroke-dasharray","6 4");prev.setAttribute("stroke-width",Math.max(1,fs(pg)/6));pg.svg.appendChild(prev)});
+  pg.svg.addEventListener("pointermove",e=>{const pt=svgPt(pg,e);
+    if(mv){const dx=pt[0]-mv.pt[0],dy=pt[1]-mv.pt[1],o=mv.orig,a=mv.a;for(const k of["x0","x1","ax","tx"])if(k in o)a[k]=o[k]+dx;for(const k of["y0","y1","ay","ty"])if(k in o)a[k]=o[k]+dy;drawAnns(pg);return}
+    if(!st||!prev)return;if(tool==="callout"){prev.setAttribute("x1",st[0]);prev.setAttribute("y1",st[1]);prev.setAttribute("x2",pt[0]);prev.setAttribute("y2",pt[1])}
+    else{prev.setAttribute("x",Math.min(st[0],pt[0]));prev.setAttribute("y",Math.min(st[1],pt[1]));prev.setAttribute("width",Math.abs(pt[0]-st[0]));prev.setAttribute("height",Math.abs(pt[1]-st[1]))}});
+  pg.svg.addEventListener("pointerup",e=>{const pt=svgPt(pg,e);
+    if(mv){mv=null;save();return}
+    if(!st)return;const s=st;st=null;prev&&prev.remove();prev=null;const d=Math.hypot(pt[0]-s[0],pt[1]-s[1]);
+    if(tool==="callout"){if(d<fs(pg)*2)pt[0]=s[0]+fs(pg)*8,pt[1]=s[1]-fs(pg)*4;addAnn({type:"callout",page:pg.i,ax:s[0],ay:s[1],tx:pt[0],ty:pt[1]})}
+    else{if(d<fs(pg))return;addAnn({type:tool,page:pg.i,x0:s[0],y0:s[1],x1:pt[0],y1:pt[1]})}})}
+function addAnn(a){a.id="a"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);a.n=++P.seq;a.cm=a.cm||"";a.sev=a.sev||"major";a.st=a.st||"open";a.chk=a.chk||pendingChk||"";a.src=a.src||"me";pendingChk="";
+  P.ann.push(a);save();drawAnns(pages[a.page]);selectAnn(a.id);renderList();setTimeout(()=>$("eCm").focus(),0)}
+function selectAnn(id){sel=id;pages.forEach(drawAnns);renderList();const a=P.ann.find(a=>a.id===id);$("ed").hidden=!a;if(!a)return;
+  $("eSev").value=a.sev;$("eSt").value=a.st;$("eCm").value=a.cm;
+  $("eChk").innerHTML='<option value="">— none —</option>'+allItems().map(i=>`<option value="${esc(i.id)}">${esc(i.id+" "+i.text.slice(0,70))}</option>`).join("");$("eChk").value=a.chk||""}
+function cur(){return P.ann.find(a=>a.id===sel)}
+$("eCm").oninput=()=>{const a=cur();if(a){a.cm=$("eCm").value;save();drawAnns(pages[a.page]);const el=document.querySelector(`.an[data-id="${a.id}"] .cm`);if(el)el.textContent=a.cm||"(no comment yet)"}};
+$("eSev").onchange=()=>{const a=cur();if(a){a.sev=$("eSev").value;save();renderList()}};
+$("eSt").onchange=()=>{const a=cur();if(a){a.st=$("eSt").value;save();renderList()}};
+$("eChk").onchange=()=>{const a=cur();if(a){a.chk=$("eChk").value;if(a.chk&&!P.st[a.chk]){P.st[a.chk]="fail";renderChecklist()}save();renderList()}};
+$("eDel").onclick=()=>{const a=cur();if(!a)return;P.ann=P.ann.filter(x=>x!==a);save();selectAnn(null);pages[a.page]&&drawAnns(pages[a.page]);renderExport()};
+$("eDone").onclick=()=>selectAnn(null);
+function renderList(){const L=[...P.ann].sort((a,b)=>a.page-b.page||a.n-b.n);$("nAnn").textContent=P.ann.filter(a=>a.st!=="closed").length;
+  $("annHead").textContent=`Comments (${P.ann.length})`;
+  $("annList").innerHTML=L.length?L.map(a=>`<div class="an${a.id===sel?" sel":""}" data-id="${a.id}" tabindex="0"><div class="top"><span class="no">${a.n}</span>Sheet ${a.page+1} · ${esc(a.sev)}${a.chk?" · "+esc(a.chk):""}${a.src==="ai"?' <span class="ai">AI</span>':""}${a.st!=="open"?" · "+(a.st==="verify"?"to verify":"closed"):""}</div><div class="cm">${esc(a.cm||"(no comment yet)")}</div></div>`).join(""):'<p class="hint" style="padding:12px">No markups yet. Pick Cloud and drag around an error.</p>';renderExport()}
+$("annList").onclick=e=>{const d=e.target.closest(".an");if(!d)return;selectAnn(d.dataset.id);const a=cur(),pg=pages[a.page];if(pg){const b=annBox(a),z=fitZ*zoom;$("pages").scrollTo({top:pg.el.offsetTop+b[1]*z-120,left:pg.el.offsetLeft+b[0]*z-120,behavior:"smooth"})}};
+$("tb").onclick=e=>{const t=e.target.dataset.t;if(!t)return;tool=t;document.querySelectorAll("#tb [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));pages.forEach(drawAnns)};
+const setZ=z=>{const box=$("pages"),fx=(box.scrollLeft+box.clientWidth/2)/box.scrollWidth,fy=(box.scrollTop+box.clientHeight/2)/box.scrollHeight;zoom=Math.max(.25,Math.min(8,z));layout();box.scrollLeft=fx*box.scrollWidth-box.clientWidth/2;box.scrollTop=fy*box.scrollHeight-box.clientHeight/2};
+$("zi").onclick=()=>setZ(zoom*1.35);$("zo").onclick=()=>setZ(zoom/1.35);$("zf").onclick=()=>setZ(1);
+$("pages").addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();setZ(zoom*(e.deltaY<0?1.15:1/1.15))}},{passive:false});
+$("btnLoad").onclick=()=>$("file").click();$("file").onchange=e=>{const f=e.target.files[0];if(f)openPdf(f);e.target.value=""};
+const box=$("pages");box.addEventListener("dragover",e=>{e.preventDefault();$("drop")?.classList.add("over")});box.addEventListener("dragleave",()=>$("drop")?.classList.remove("over"));
+box.addEventListener("drop",e=>{e.preventDefault();const f=[...e.dataTransfer.files].find(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));if(f)openPdf(f)});
+document.addEventListener("keydown",e=>{if(location.hash!=="#review"||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const m={v:"select",c:"cloud",h:"hl",l:"callout",t:"text"}[e.key.toLowerCase()];
+  if(m){document.querySelector(`#tb [data-t=${m}]`).click()}else if((e.key==="Delete"||e.key==="Backspace")&&sel){e.preventDefault();$("eDel").click()}else if(e.key==="Escape")selectAnn(null)});
+new ResizeObserver(()=>layout()).observe($("pages"));
+
+/* ---------- AI review (only inside Claude) ---------- */
+let sample=null,aiRun=null;
+function renderAI(){const b=$("aiBox");
+  if(!sample){b.innerHTML='<span class="hint">AI sheet review is available when this tool is opened in Claude. Manual markup works everywhere.</span>';return}
+  if(!doc){b.innerHTML='<b>AI first pass</b><div class="msg">Open a PDF, then let Claude scan each sheet against this checklist and cloud what it finds.</div>';return}
+  b.innerHTML=`<b>AI first pass</b><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="pri" id="aiGo">${aiRun?"Stop":"Scan all sheets"}</button><button id="aiOne">Scan this sheet</button></div><div class="msg" id="aiMsg">Findings come in as clouds marked AI and “to verify”. Confirm each one against the code before sending.</div>`;
+  $("aiGo").onclick=()=>aiRun?(aiRun.abort(),aiRun=null,renderAI()):scan([...pages.keys()]);
+  $("aiOne").onclick=()=>{const bx=$("pages"),mid=bx.scrollTop+bx.clientHeight/2;const pg=pages.find(p=>p.el.offsetTop+p.el.offsetHeight>mid)||pages[0];scan([pg.i])}}
+async function pageImage(pg){const s=Math.min(2600/Math.max(pg.w,pg.h),3),vp=pg.p.getViewport({scale:s}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);await pg.p.render({canvasContext:x,viewport:vp}).promise;return new Promise(r=>c.toBlob(r,"image/jpeg",.86))}
+async function scan(idx){const ctl=new AbortController();aiRun=ctl;renderAI();const msg=t=>{const m=$("aiMsg");if(m)m.textContent=t};
+  const chk=allItems().map(i=>i.id+": "+i.text).join("\n"),facts=[];
+  try{const lim=await sample.limits();if(!lim.images){msg("Image review isn't available on this account.");aiRun=null;renderAI();return}
+  for(let k=0;k<idx.length;k++){if(ctl.signal.aborted)break;const pg=pages[idx[k]];msg(`Reading sheet ${pg.i+1} (${k+1} of ${idx.length})…`);
+    const img=await pageImage(pg);let txt="";try{const tc=await pg.p.getTextContent();txt=tc.items.map(t=>t.str).join(" ").replace(/\s+/g," ").slice(0,7000)}catch(e){}
+    const prompt=`You are a senior US civil engineer doing QC on a civil construction plan set before it goes to the agency.
+Project: ${P.addr}. Jurisdiction: ${[P.city,P.county&&P.county+" County",STATES[P.state]].filter(Boolean).join(", ")}. Scope: ${SCOPES.filter(([k])=>P.s[k]).map(x=>x[1]).join(", ")}. 
+This image is sheet ${pg.i+1} of ${doc.numPages}. Text extracted from the PDF (may be partial): """${txt}"""
+Checklist ids you may cite:
+${chk}
+Find concrete, visible errors and omissions on THIS sheet only: missing required information, wrong or inconsistent numbers, labels that contradict each other, missing dimensions/elevations, missing title-block data, details that are not official agency details, overlapping or unreadable text, missing north arrow/scale/legend, slopes or setbacks that look non-compliant, etc. Do not invent code section numbers; if unsure of a requirement, say "verify". Do not report things you cannot see. Max 12 issues, most important first.
+For each issue give a tight box around where it is on the image as fractions of image width and height [x0,y0,x1,y1] (0..1, origin top-left). For an item that is missing from the sheet entirely, box the area where it belongs (e.g. the title block).
+Also list key facts printed on this sheet (site area, impervious area, FFE, project number, address, parcel, zoning, flood zone, disturbed area, pond volume, dates, sheet number/title).
+Reply with JSON only: {"sheet":"C-x.x title","issues":[{"box":[x0,y0,x1,y1],"severity":"major|minor|note","check":"id or empty","comment":"what is wrong and what is needed"}],"facts":{"name":"value"}}`;
+    let r;try{r=await sample.json(prompt,{images:[img],modelTier:"complex",signal:ctl.signal})}catch(e){if(e&&e.code==="rate_limited"){msg("Rate limited — wait a minute and scan the rest.");break}if(ctl.signal.aborted)break;msg("Sheet "+(pg.i+1)+": "+(e&&e.message||"failed"));continue}
+    if(r&&r.facts)facts.push({sheet:pg.i+1,title:r.sheet||"",facts:r.facts});
+    for(const it of(r&&Array.isArray(r.issues)?r.issues:[]).slice(0,12)){const b=(it.box||[]).map(Number);if(b.length!==4||b.some(isNaN))continue;const pad=.008;
+      const ann={type:"cloud",page:pg.i,x0:Math.max(0,Math.min(b[0],b[2])-pad)*pg.w,y0:Math.max(0,Math.min(b[1],b[3])-pad)*pg.h,x1:Math.min(1,Math.max(b[0],b[2])+pad)*pg.w,y1:Math.min(1,Math.max(b[1],b[3])+pad)*pg.h,
+        cm:String(it.comment||"").slice(0,600),sev:["major","minor","note"].includes(it.severity)?it.severity:"minor",chk:allItems().some(i=>i.id===it.check)?it.check:"",st:"verify",src:"ai",id:"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:++P.seq};
+      P.ann.push(ann)}
+    save();drawAnns(pg);renderList()}
+  if(facts.length>1&&!ctl.signal.aborted){msg("Cross-checking numbers between sheets…");
+    try{const r=await sample.json(`Civil plan set QC. Below are facts read from each sheet. List every value that disagrees between sheets (site area, impervious, FFE, project number, address, parcel, dates, disturbed area, volumes, names). Ignore differences in formatting only. JSON only: {"conflicts":[{"sheets":[n,n],"comment":"value A on sheet n vs value B on sheet m"}]}\n${JSON.stringify(facts).slice(0,30000)}`,{modelTier:"complex",signal:ctl.signal});
+      for(const c of(r&&r.conflicts||[]).slice(0,15)){const s=Math.max(1,Math.min(doc.numPages,+((c.sheets||[])[0])||1))-1,pg=pages[s];
+        P.ann.push({type:"text",page:s,tx:pg.w*.04,ty:pg.h*.06+(P.ann.filter(a=>a.page===s&&a.type==="text").length)*fs(pg)*4,cm:"Cross-sheet: "+String(c.comment||"").slice(0,400),sev:"major",chk:"P07",st:"verify",src:"ai",id:"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:++P.seq})}
+      save();pages.forEach(drawAnns);renderList()}catch(e){}}
+  msg(ctl.signal.aborted?"Stopped.":"Done. Review each AI cloud: move it, edit it, set it Open, or delete it.")}catch(e){msg("AI review stopped: "+(e&&e.message||e))}
+  aiRun=null;const keep=$("aiMsg")?.textContent;renderAI();if(keep)msg(keep)}
+
+
+/* ---------- Requirements researcher (inside Claude, web search) ---------- */
+const TOPICS=[
+["sub","*","Plan submittal","plan submittal format and completeness: required sheets, sheet size, seal/signature rules, required tables and certifications, where the official standard detail sheets are published"],
+["zon","site","Zoning & site","zoning district standards that apply to this parcel: setbacks, landscape buffers and screening, parking ratios and dimensions, lot coverage/impervious limits, tree protection/replacement"],
+["swm","swm","Stormwater","stormwater design criteria: required analysis method, design storms and rainfall source, detention/release-rate rules, water quality/treatment volume, pond side slopes and freeboard, separation to seasonal high water table, easement widths, O&M agreement"],
+["grd","site","Grading","grading rules: maximum slopes, lot drainage, grading permit thresholds and exemptions, retaining wall permit triggers, floodplain/FFE freeboard"],
+["utl","util","Utilities","water and sanitary sewer standards from the serving utility: minimum service/lateral sizes and slopes, cleanout spacing, water/sewer separation, backflow requirements, meter and tap requirements, sewer extension permits"],
+["ec","ec","Erosion control","erosion and sediment control and construction stormwater permit: disturbance threshold, NOI/SWPPP, required BMPs, inspection frequency, stabilization deadlines"],
+["row","row","Right-of-way","right-of-way and driveway permits: driveway width/spacing/radii, street cut and pavement restoration, traffic control, traffic impact study thresholds"],
+["fire","fire","Fire access","adopted fire code and local amendments: fire apparatus access road width and turnaround, hydrant spacing and distance, FDC location"],
+["ow","ow","Septic / OWTS","onsite wastewater (septic) rules: design flow per bedroom/occupancy, tank sizing, dispersal options, setbacks, percolation testing, flow caps"]];
+let rsRun=null,rsState={};
+function renderRS(){const go=$("rsGo"),c=$("rsClr");c.hidden=!(P.req&&P.req.length);
+  if(!sample){go.disabled=true;$("rsTxt").textContent="Requirement research runs when this tool is opened in Claude (it uses web search). The built-in checklist and jurisdiction items work everywhere.";$("rsP").innerHTML="";return}
+  go.disabled=!P.state;go.textContent=rsRun?"Stop":(P.req&&P.req.length?"Research again":"Research requirements");
+  const tps=TOPICS.filter(t=>t[1]==="*"||P.s[t[1]]);$("rsP").innerHTML=rsRun||Object.keys(rsState).length?tps.map(t=>`<span class="${rsState[t[0]]||""}">${esc(t[2])}${rsState[t[0]]==="ok"?" ✓":rsState[t[0]]==="run"?" …":rsState[t[0]]==="err"?" ✕":""}</span>`).join(""):""}
+async function research(){
+  if(rsRun){rsRun.abort();return}
+  const lim=await sample.limits().catch(()=>null);
+  if(!lim||!lim.webSearch){$("rsTxt").textContent="Web search isn't available for this account here, so requirements can't be pulled from official sites. Use the jurisdiction links on the Project tab.";return}
+  const ctl=new AbortController();rsRun=ctl;rsState={};const place=[P.city,P.county&&P.county+" County",STATES[P.state]].filter(Boolean).join(", ");
+  const scope=SCOPES.filter(([k])=>P.s[k]).map(x=>x[1]).join(", "),tps=TOPICS.filter(t=>t[1]==="*"||P.s[t[1]]);
+  const keep=(P.req||[]).filter(r=>r.manual);P.req=keep;let n=0,added=0;renderRS();renderChecklist();
+  for(const t of tps){if(ctl.signal.aborted)break;rsState[t[0]]="run";renderRS();$("rsTxt").textContent=`Searching official sources: ${t[2]}…`;
+    const prompt=`You are a US civil engineer preparing a plan-review checklist. Project location: ${P.addr} (${place}). Scope of the plan set: ${scope}.${P.f.stroad?" The site fronts a state highway.":""}${P.f.flood?" The site is in or near a FEMA flood zone.":""}${P.f.acre?" Disturbance is 1 acre or more.":""}
+Research the requirements for: ${t[3]}.
+First establish which agency governs this address (incorporated city vs unincorporated county, special districts such as a water management district or sewer district, state DOT). Then search the OFFICIAL sources only: the municipal/county code (Municode, American Legal, eCode360, the agency's own site), the agency's engineering/design standards and manuals, the serving utility, and state agency rules. Do not use blogs, forums or consultant marketing pages.
+Return only requirements a plan reviewer can check on the drawings or report, each with the measurable value that sets the pass/fail bar (a number, width, ratio, storm, slope, distance, form name). Do not invent code section numbers: give the section only if you saw it in the source; otherwise leave "cite" as the document name. If the official source could not be found, return one item saying what to obtain and from which agency, with confidence "low".
+Reply with JSON only: {"agency":"governing agency for this topic","requirements":[{"req":"what must be shown or met","bar":"the value / threshold","cite":"code section or manual + section","src":"source document or page title","url":"https://official source URL","conf":"high|medium|low"}]} — 3 to 10 items.`;
+    try{const r=await sample.json(prompt,{webSearch:true,modelTier:"complex",signal:ctl.signal,cache:{gcTime:864e5}});
+      for(const q of(r&&Array.isArray(r.requirements)?r.requirements:[]).slice(0,10)){if(!q||!q.req)continue;let id;do{id="L"+String(++n).padStart(2,"0")}while(P.req.some(x=>x.id===id));
+        P.req.push({id,topic:t[2]+(r.agency?" — "+String(r.agency).slice(0,80):""),req:String(q.req).slice(0,400),bar:String(q.bar||"").slice(0,200),cite:String(q.cite||"").slice(0,160),src:String(q.src||"").slice(0,160),url:/^https:\/\//.test(String(q.url||""))?String(q.url).slice(0,500):"",conf:["high","medium","low"].includes(q.conf)?q.conf:""});added++}
+      rsState[t[0]]="ok";save();renderChecklist()}
+    catch(e){if(e&&e.code==="cancelled")break;rsState[t[0]]="err";if(e&&(e.code==="not_granted"||e.code==="sampling_disabled")){$("rsTxt").textContent="Claude access wasn't allowed for this page.";break}if(e&&e.code==="rate_limited"){$("rsTxt").textContent="Usage limit reached — run it again later; finished topics are kept.";break}}
+    renderRS()}
+  rsRun=null;renderRS();if(!/limit|allowed/.test($("rsTxt").textContent))$("rsTxt").textContent=ctl.signal.aborted?`Stopped. ${added} requirements added.`:`${added} requirements added under “Local requirements (researched)”. Open each source and confirm the value before you rely on it.`}
+$("rsGo").onclick=research;
+$("rsClr").onclick=()=>{P.req=[];rsState={};save();renderChecklist();renderRS()};
+
+/* ================= EXPORT ================= */
+let downloads=null;
+async function deliver(name,data,mime){
+  if(downloads){try{await downloads.save({filename:name,data:new Blob([data],{type:mime})});return"Saved "+name}catch(e){if(e&&e.code==="declined")return"Download cancelled.";if(!["unavailable","not_granted","capability_disabled","capability_removed"].includes(e&&e.code))return"Couldn't save: "+(e&&e.message||e.code)}}
+  const u=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return"Downloaded "+name}
+const fname=s=>(P.projNo?P.projNo+" ":"")+(P.addr||"Plan QC").replace(/[^\w .-]+/g," ").replace(/\s+/g," ").trim().slice(0,60)+" "+s;
+function sorted(){return[...P.ann].sort((a,b)=>a.page-b.page||a.n-b.n)}
+$("xPdf").onclick=async()=>{const m=$("exMsg");if(!bytes||!doc){m.textContent="Open the plan set PDF on the Plan review tab first.";return}if(!window.PDFLib){m.textContent="PDF library didn't load.";return}
+  m.textContent="Building marked-up PDF…";
+  try{const{PDFDocument,rgb,StandardFonts,degrees}=PDFLib,out=await PDFDocument.load(bytes.slice(0),{ignoreEncryption:true}),tr=await out.embedFont(StandardFonts.TimesRoman),tb=await out.embedFont(StandardFonts.TimesRomanBold),red=rgb(.894,0,.169),pl=out.getPages();
+  for(const a of P.ann){const pg=pages[a.page],pp=pl[a.page];if(!pg||!pp)continue;const vp=pg.vp,rot=pp.getRotation().angle||0,C=(x,y)=>vp.convertToPdfPoint(x,y),f=fs(pg),sw=Math.max(1,f/6);
+    const path=pts=>"M"+pts.map(p=>{const q=C(p[0],p[1]);return q[0].toFixed(2)+" "+(-q[1]).toFixed(2)}).join(" L");
+    const txt=(s,x,y,size,font)=>{const q=C(x,y);pp.drawText(s,{x:q[0],y:q[1],size,font,color:red,rotate:degrees(rot)})};
+    if(a.type==="cloud"){pp.drawSvgPath(path(cloudPts(a.x0,a.y0,a.x1,a.y1))+"Z",{x:0,y:0,borderColor:red,borderWidth:sw});const L=Math.min(a.x0,a.x1),T=Math.min(a.y0,a.y1),r=f*.9;
+      pp.drawSvgPath(path([[L-r,T-r*1.6],[L,T-r*3.3],[L+r,T-r*1.6]])+"Z",{x:0,y:0,color:rgb(1,1,1),borderColor:red,borderWidth:sw});const s=String(a.n);txt(s,L-tb.widthOfTextAtSize(s,f*.8)/2,T-r*1.85,f*.8,tb)}
+    else if(a.type==="hl"){pp.drawSvgPath(path([[a.x0,a.y0],[a.x1,a.y0],[a.x1,a.y1],[a.x0,a.y1]])+"Z",{x:0,y:0,color:rgb(1,.88,0),opacity:.38,borderWidth:0})}
+    else{const lines=wrapTxt(a.cm||"",36),lh=f*1.2,tw=Math.max(...lines.map(l=>tr.widthOfTextAtSize(l,f)))+f,th=lines.length*lh+f*.5,left=a.type==="callout"&&a.tx<a.ax,bx=left?a.tx-tw:a.tx,by=a.ty-th/2;
+      if(a.type==="callout"){const sx=left?bx+tw:bx,ang=Math.atan2(a.ay-a.ty,a.ax-sx),ah=f*.9;pp.drawSvgPath(path([[sx,a.ty],[a.ax,a.ay]]),{x:0,y:0,borderColor:red,borderWidth:sw});
+        pp.drawSvgPath(path([[a.ax,a.ay],[a.ax-ah*Math.cos(ang-.4),a.ay-ah*Math.sin(ang-.4)],[a.ax-ah*Math.cos(ang+.4),a.ay-ah*Math.sin(ang+.4)]])+"Z",{x:0,y:0,color:red,borderWidth:0})}
+      pp.drawSvgPath(path([[bx,by],[bx+tw,by],[bx+tw,by+th],[bx,by+th]])+"Z",{x:0,y:0,color:rgb(1,1,1),borderColor:red,borderWidth:sw});
+      lines.forEach((l,k)=>txt(l,bx+f*.5,by+lh*(k+1)-f*.15,f,tr));txt(String(a.n),bx,by-f*.3,f*.85,tb)}}
+  // summary sheet(s): plain black grid, Times
+  const W=792,H=612,M=36,cols=[["No.",34],["Sheet",44],["Severity",58],["Check",46],["Status",62],["Comment",476]],sz=10,lh=12.5,blk=rgb(0,0,0);
+  let logo=null;{try{const d=document.querySelector(".top img").src.split(",")[1],bin=atob(d),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);logo=await out.embedPng(u8)}catch(e){}}
+  let sp=null,y=0;const head=()=>{sp=out.addPage([W,H]);y=H-M;if(logo){const lh2=34,lw=logo.width*lh2/logo.height;sp.drawImage(logo,{x:W-M-lw,y:y-lh2+6,width:lw,height:lh2})}sp.drawText("Plan review comments",{x:M,y:y-14,size:16,font:tb,color:blk});y-=22;
+    sp.drawText([P.addr,P.projNo&&"Project "+P.projNo,"Reviewed by "+(P.reviewer||""),new Date().toLocaleDateString("en-US")].filter(Boolean).join("   |   "),{x:M,y:y-10,size:10,font:tr,color:blk});y-=24;row(cols.map(c=>c[0]),tb)};
+  const row=(cells,font)=>{const wr=cells.map((c,i)=>{const w=cols[i][1]-8,o=[];let l="";for(const t of String(c).split(/\s+/)){const n=(l?l+" ":"")+t;if(font.widthOfTextAtSize(n,sz)>w&&l){o.push(l);l=t}else l=n}o.push(l);return o}),h=Math.max(...wr.map(x=>x.length))*lh+6;
+    if(y-h<M){head()}let x=M;wr.forEach((ls,i)=>{sp.drawRectangle({x,y:y-h,width:cols[i][1],height:h,borderColor:blk,borderWidth:.75});ls.forEach((l,k)=>sp.drawText(l,{x:x+4,y:y-4-sz-k*lh+2,size:sz,font,color:blk}));x+=cols[i][1]});y-=h};
+  head();const sv={major:"Major",minor:"Minor",note:"Note"},stt={open:"Open",verify:"To verify",closed:"Closed"};
+  for(const a of sorted())row([a.n,a.page+1,sv[a.sev]||a.sev,a.chk||"",stt[a.st]||a.st,a.cm||""],tr);
+  const fails=allItems().filter(i=>P.st[i.id]==="fail"&&!P.ann.some(a=>a.chk===i.id));for(const i of fails)row(["—","—","Checklist",i.id,"Open",i.text+(P.nt[i.id]?" — "+P.nt[i.id]:"")],tr);
+  const b=await out.save();m.textContent=await deliver(fname("QC markup.pdf"),b,"application/pdf")}catch(e){console.error(e);m.textContent="Couldn't build the PDF: "+(e.message||e)}};
+$("xXls").onclick=async()=>{const m=$("exMsg");if(!window.XLSX){m.textContent="Excel library didn't load.";return}
+  const F={name:"Times New Roman",sz:11},Fb={name:"Times New Roman",sz:11,bold:true},bd={style:"thin",color:{rgb:"000000"}},B={top:bd,bottom:bd,left:bd,right:bd};
+  const sheet=(title,head,rows,widths)=>{const aoa=[[title],[[P.addr,P.projNo&&"Project "+P.projNo,"Reviewer: "+(P.reviewer||""),new Date().toLocaleDateString("en-US")].filter(Boolean).join("   |   ")],[],head,...rows],ws=XLSX.utils.aoa_to_sheet(aoa);
+    for(const c in ws){if(c[0]==="!")continue;const r=XLSX.utils.decode_cell(c).r;ws[c].s={font:r===0?{...Fb,sz:14}:r===3?Fb:F,alignment:{wrapText:r>=3,vertical:"top"},...(r>=3?{border:B}:{})}}
+    ws["!cols"]=widths.map(w=>({wch:w}));return ws};
+  const stl={pass:"Pass",fail:"Fail",na:"N/A"},wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,sheet("QC Checklist",["ID","Section","Check","Status","Notes","Basis / lesson"],allItems().map(i=>[i.id,i.sec,i.text,stl[P.st[i.id]]||"",P.nt[i.id]||"",i.why||""]),[7,22,70,9,40,45]),"Checklist");
+  XLSX.utils.book_append_sheet(wb,sheet("Plan Review Comments",["No.","Sheet","Severity","Check","Status","Source","Comment"],sorted().map(a=>[a.n,a.page+1,a.sev,a.chk||"",a.st==="verify"?"To verify":a.st,a.src==="ai"?"AI":"Reviewer",a.cm||""]),[6,7,10,8,11,10,80]),"Comments");
+  const out=XLSX.write(wb,{bookType:"xlsx",type:"array"});m.textContent=await deliver(fname("QC checklist.xlsx"),out,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")};
+$("xJson").onclick=async()=>{$("exMsg").textContent=await deliver(fname("QC backup.json"),JSON.stringify(P,null,1),"application/json")};
+$("iJson").onclick=()=>$("jfile").click();
+$("jfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d!=="object"||!("st" in d))throw 0;P=Object.assign(blank(),d);save();fillProject();renderAll();pages.forEach(drawAnns);$("exMsg").textContent="Imported "+(P.addr||f.name)}catch(x){$("exMsg").textContent="That file isn't a Plan QC backup."}e.target.value=""};
+function renderExport(){const fails=allItems().filter(i=>P.st[i.id]==="fail");
+  $("sumT").innerHTML=fails.length?`<thead><tr><th>ID</th><th>Check</th><th>Note</th><th>Markups</th></tr></thead><tbody>${fails.map(i=>`<tr><td>${esc(i.id)}</td><td>${esc(i.text)}</td><td>${esc(P.nt[i.id]||"")}</td><td>${P.ann.filter(a=>a.chk===i.id).map(a=>a.n).join(", ")}</td></tr>`).join("")}</tbody>`:'<tbody><tr><td>No failed items.</td></tr></tbody>'}
+
+/* ================= ROUTING / BOOT ================= */
+let tt;function toast(t){const m=$("exMsg");$("pdfName").title=t;clearTimeout(tt);const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;z-index:60;font-weight:600;max-width:90vw";document.body.appendChild(d);tt=setTimeout(()=>d.remove(),3500)}
+const VIEWS=["project","checklist","review","export"];
+function go(v){if(location.hash!=="#"+v)location.hash=v;else route()}
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(P.addr?"checklist":"project");
+  VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v));if(v==="review")setTimeout(layout,0)}
+addEventListener("hashchange",route);
+function renderAll(){renderJur();renderChecklist();renderList();renderExport();renderRS()}
+const last=LS.get("pqc:last");if(last&&LS.get("pqc:"+last))load(last);else{fillProject();renderAll()}
+renderSaved();route();renderAI();
+(async()=>{if(!window.claude||!window.claude.use)return;try{downloads=await claude.use("downloads")}catch(e){}try{sample=await claude.use("sample")}catch(e){}renderAI();renderRS()})();
+}
+</script>
+</body>
+</html>
